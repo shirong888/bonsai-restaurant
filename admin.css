@@ -1,0 +1,290 @@
+
+/* ---------- General ---------- */
+
+[hidden]{
+    display:none !important;
+}
+
+.admin-header{
+    text-align:center;
+    position:relative;
+    padding:90px 20px 50px;
+}
+
+.back-link{
+    position:absolute;
+    top:25px;
+    left:30px;
+    color:#6E8B5B;
+    text-decoration:none;
+    font:15px Arial, sans-serif;
+}
+
+.back-link:hover{
+    text-decoration:underline;
+}
+
+
+/* ---------- Login ---------- */
+
+.login-section{
+    max-width:420px;
+    margin:20px auto 100px;
+    padding:35px;
+    background:#ffffff;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.login-section h2{
+    font-size:32px;
+    margin-top:0;
+}
+
+.login-section p{
+    font-family:Arial, Helvetica, sans-serif;
+    color:#666;
+}
+
+
+/* ---------- Dashboard ---------- */
+
+#dashboard{
+    max-width:1100px;
+    margin:20px auto 100px;
+    padding:0 25px;
+}
+
+.dashboard-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.dashboard-header h2{
+    font-size:36px;
+    margin:0;
+}
+
+.dashboard-header p{
+    font-family:Arial, Helvetica, sans-serif;
+    color:#666;
+}
+
+.admin-navigation{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:25px 0;
+}
+
+.admin-navigation a{
+    display:inline-block;
+    color:#6E8B5B;
+    text-decoration:none;
+    padding:12px 15px;
+    font:15px Arial, sans-serif;
+}
+
+.admin-panel h2{
+    font-size:32px;
+}
+
+.admin-card{
+    background:#ffffff;
+    border-radius:16px;
+    padding:30px;
+    margin:20px 0 35px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.07);
+}
+
+
+/* ---------- Forms ---------- */
+
+#login-form,
+#menu-form,
+#settings-form{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+#login-form input,
+#menu-form input:not([type="checkbox"]),
+#settings-form input,
+#menu-form textarea,
+#settings-form textarea{
+    width:100%;
+    box-sizing:border-box;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:9px;
+    font:16px Arial, sans-serif;
+    background:#ffffff;
+    color:#333;
+}
+
+#menu-form textarea,
+#settings-form textarea{
+    min-height:90px;
+    resize:vertical;
+}
+
+#login-form input:focus,
+#menu-form input:focus,
+#settings-form input:focus,
+#menu-form textarea:focus,
+#settings-form textarea:focus{
+    outline:none;
+    border-color:#6E8B5B;
+}
+
+#menu-form label,
+#settings-form label{
+    font:15px Arial, sans-serif;
+    color:#555;
+}
+
+.checkbox-label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+
+/* ---------- Buttons ---------- */
+
+#dashboard button,
+#login-form button{
+    background:#6E8B5B;
+    color:#ffffff;
+    border:none;
+    border-radius:9px;
+    padding:13px 20px;
+    font:15px Arial, sans-serif;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#dashboard button:hover,
+#login-form button:hover{
+    background:#567046;
+}
+
+#dashboard button:disabled,
+#login-form button:disabled{
+    opacity:0.6;
+    cursor:wait;
+}
+
+#dashboard .secondary-button{
+    background:#eeeeee;
+    color:#444;
+}
+
+#dashboard .delete-button{
+    background:#a64c4c;
+}
+
+#dashboard .delete-button:hover{
+    background:#853737;
+}
+
+
+/* ---------- Menu Management ---------- */
+
+#admin-menu-list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+}
+
+.admin-menu-item{
+    background:#ffffff;
+    border-radius:14px;
+    padding:24px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.07);
+}
+
+.admin-menu-item h3{
+    margin:0 0 12px;
+    font-size:23px;
+}
+
+.admin-menu-item p{
+    font-family:Arial, Helvetica, sans-serif;
+    color:#666;
+    line-height:1.6;
+}
+
+.admin-price{
+    color:#6E8B5B;
+    font:bold 20px Arial, sans-serif;
+}
+
+.admin-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:20px;
+}
+
+.available-status{
+    color:#6E8B5B !important;
+}
+
+.unavailable-status{
+    color:#a64c4c !important;
+}
+
+
+/* ---------- Messages ---------- */
+
+#login-message,
+#dashboard-message{
+    font:14px Arial, sans-serif;
+    line-height:1.6;
+    color:#6E8B5B;
+}
+
+.error-message{
+    color:#a64c4c !important;
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media(max-width:700px){
+
+    .login-section{
+        margin:20px 20px 70px;
+        padding:25px;
+    }
+
+    .admin-header{
+        padding-top:100px;
+    }
+
+    .dashboard-header h2{
+        font-size:26px;
+    }
+
+    .admin-panel h2{
+        font-size:26px;
+    }
+
+    #admin-menu-list{
+        grid-template-columns:1fr;
+    }
+
+    .admin-card{
+        padding:20px;
+    }
+
+    #dashboard{
+        padding:0 20px;
+    }
+
+}
