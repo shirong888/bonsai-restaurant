@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bonsai | Speisekarte</title>
+
+    <link rel="icon"
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="menu.css">
+</head>
+
+<body>
+
+<header class="menu-header">
+
+    <a href="index.html" class="back-link">
+        ← Startseite
+    </a>
+
+    <h1 class="logo">
+        bonsa<span class="i-wrapper"><span class="flower">🌸</span><span class="letter">i</span></span>
+    </h1>
+
+    <div class="tagline">
+        <span class="line"></span>
+        <span class="text">Authentic Asian Kitchen</span>
+        <span class="line"></span>
+    </div>
+
+</header>
+
+<main class="menu-container">
+
+    <h2>Unsere Speisekarte</h2>
+
+    <p class="menu-intro">
+        Entdecken Sie die Vielfalt unserer asiatischen Küche.
+    </p>
+
+    <p class="demo-notice">
+        Demo-Speisekarte – keine echten Bestellungen möglich.
+    </p>
+
+    <div id="categories"></div>
+
+    <div id="menu-list">
+        Speisekarte wird geladen...
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="menu.js"></script>
+
+</body>
+</html>
