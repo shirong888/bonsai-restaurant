@@ -1,3 +1,6 @@
+
+/* ---------- Header ---------- */
+
 .menu-header{
     text-align:center;
     padding:90px 20px 50px;
@@ -17,6 +20,9 @@
 .back-link:hover{
     text-decoration:underline;
 }
+
+
+/* ---------- Menu Container ---------- */
 
 .menu-container{
     max-width:1000px;
@@ -43,7 +49,8 @@
     font:13px Arial, sans-serif;
 }
 
-/* Category selection */
+
+/* ---------- Categories ---------- */
 
 #categories{
     display:flex;
@@ -70,18 +77,23 @@
     color:white;
 }
 
-/* Menu items */
+
+/* ---------- Menu Grid ---------- */
 
 #menu-list{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:20px;
+    gap:25px;
+    align-items:start;
 }
 
+
+/* ---------- Menu Cards ---------- */
+
 .menu-item{
-    background:white;
-    padding:25px;
-    border-radius:16px;
+    background:#ffffff;
+    border-radius:18px;
+    overflow:hidden;
     box-shadow:0 5px 20px rgba(0,0,0,0.07);
     transition:0.3s;
 }
@@ -91,22 +103,36 @@
     box-shadow:0 8px 25px rgba(0,0,0,0.10);
 }
 
+
+/* ---------- Food Images ---------- */
+
+.menu-image{
+    display:block;
+    width:100%;
+    aspect-ratio:16/10;
+    object-fit:cover;
+    background:#eeeeee;
+}
+
+
+/* ---------- Card Content ---------- */
+
+.menu-content{
+    padding:25px;
+}
+
 .menu-item h3{
     margin:10px 0 12px;
-    font-size:24px;
+    font-family:Georgia, "Times New Roman", serif;
+    font-size:25px;
+    color:#222;
 }
 
-.menu-item p{
+.menu-description{
     font-family:Arial, Helvetica, sans-serif;
+    font-size:15px;
     color:#666;
     line-height:1.7;
-}
-
-.menu-price{
-    color:#6E8B5B;
-    font-family:Arial, Helvetica, sans-serif;
-    font-weight:bold;
-    font-size:21px;
 }
 
 .menu-category{
@@ -117,12 +143,57 @@
     letter-spacing:2px;
 }
 
-/* Mobile devices */
+.menu-price{
+    color:#6E8B5B;
+    font-family:Arial, Helvetica, sans-serif;
+    font-weight:bold;
+    font-size:23px;
+    margin-top:18px;
+}
+
+
+/* ---------- Allergens ---------- */
+
+.menu-allergens{
+    margin-top:20px;
+    padding-top:15px;
+    border-top:1px solid #eeeeee;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.menu-allergens summary{
+    color:#6E8B5B;
+    font-size:13px;
+    cursor:pointer;
+    line-height:1.6;
+}
+
+.menu-allergens summary:hover{
+    color:#567046;
+}
+
+.menu-allergens p{
+    font-size:13px;
+    color:#666;
+    line-height:1.7;
+    background:#f8f6f2;
+    border-radius:8px;
+    padding:12px;
+    margin-bottom:0;
+}
+
+
+/* ---------- Mobile Devices ---------- */
 
 @media(max-width:700px){
 
     #menu-list{
         grid-template-columns:1fr;
+        gap:20px;
+    }
+
+    .menu-container{
+        padding:0 20px;
     }
 
     .menu-container h2{
@@ -136,4 +207,33 @@
     .category-button{
         padding:10px 15px;
     }
+
+    .menu-content{
+        padding:22px;
+    }
+
+    .menu-item h3{
+        font-size:23px;
+    }
+
+    .menu-price{
+        font-size:21px;
+    }
+
+}
+
+
+/* ---------- Reduced Motion ---------- */
+
+@media(prefers-reduced-motion:reduce){
+
+    .menu-item,
+    .category-button{
+        transition:none;
+    }
+
+    .menu-item:hover{
+        transform:none;
+    }
+
 }
