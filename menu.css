@@ -1,0 +1,139 @@
+.menu-header{
+    text-align:center;
+    padding:90px 20px 50px;
+    position:relative;
+}
+
+.back-link{
+    position:absolute;
+    top:25px;
+    left:30px;
+    color:#6E8B5B;
+    text-decoration:none;
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:15px;
+}
+
+.back-link:hover{
+    text-decoration:underline;
+}
+
+.menu-container{
+    max-width:1000px;
+    margin:0 auto 100px;
+    padding:0 25px;
+}
+
+.menu-container h2{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.menu-intro{
+    text-align:center;
+    font-family:Arial, Helvetica, sans-serif;
+    color:#555;
+    line-height:1.8;
+}
+
+.demo-notice{
+    text-align:center;
+    color:#777;
+    font:13px Arial, sans-serif;
+}
+
+/* Category selection */
+
+#categories{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:40px 0;
+}
+
+.category-button{
+    border:1px solid #6E8B5B;
+    border-radius:30px;
+    background:transparent;
+    color:#6E8B5B;
+    padding:12px 20px;
+    font-size:14px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.category-button:hover,
+.category-button.active{
+    background:#6E8B5B;
+    color:white;
+}
+
+/* Menu items */
+
+#menu-list{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+}
+
+.menu-item{
+    background:white;
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.07);
+    transition:0.3s;
+}
+
+.menu-item:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 25px rgba(0,0,0,0.10);
+}
+
+.menu-item h3{
+    margin:10px 0 12px;
+    font-size:24px;
+}
+
+.menu-item p{
+    font-family:Arial, Helvetica, sans-serif;
+    color:#666;
+    line-height:1.7;
+}
+
+.menu-price{
+    color:#6E8B5B;
+    font-family:Arial, Helvetica, sans-serif;
+    font-weight:bold;
+    font-size:21px;
+}
+
+.menu-category{
+    font-family:Arial, Helvetica, sans-serif;
+    font-size:12px;
+    color:#888;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+/* Mobile devices */
+
+@media(max-width:700px){
+
+    #menu-list{
+        grid-template-columns:1fr;
+    }
+
+    .menu-container h2{
+        font-size:32px;
+    }
+
+    .menu-header{
+        padding-top:100px;
+    }
+
+    .category-button{
+        padding:10px 15px;
+    }
+}
