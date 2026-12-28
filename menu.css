@@ -1,239 +1,47 @@
-
-/* ---------- Header ---------- */
-
-.menu-header{
-    text-align:center;
-    padding:90px 20px 50px;
-    position:relative;
-}
-
-.back-link{
-    position:absolute;
-    top:25px;
-    left:30px;
-    color:#6E8B5B;
-    text-decoration:none;
-    font-family:Arial, Helvetica, sans-serif;
-    font-size:15px;
-}
-
-.back-link:hover{
-    text-decoration:underline;
-}
-
-
-/* ---------- Menu Container ---------- */
-
-.menu-container{
-    max-width:1000px;
-    margin:0 auto 100px;
-    padding:0 25px;
-}
-
-.menu-container h2{
-    text-align:center;
-    font-size:42px;
-    margin-bottom:15px;
-}
-
-.menu-intro{
-    text-align:center;
-    font-family:Arial, Helvetica, sans-serif;
-    color:#555;
-    line-height:1.8;
-}
-
-.demo-notice{
-    text-align:center;
-    color:#777;
-    font:13px Arial, sans-serif;
-}
-
-
-/* ---------- Categories ---------- */
-
-#categories{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:10px;
-    margin:40px 0;
-}
-
-.category-button{
-    border:1px solid #6E8B5B;
-    border-radius:30px;
-    background:transparent;
-    color:#6E8B5B;
-    padding:12px 20px;
-    font-size:14px;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-.category-button:hover,
-.category-button.active{
-    background:#6E8B5B;
-    color:white;
-}
-
-
-/* ---------- Menu Grid ---------- */
-
-#menu-list{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:25px;
-    align-items:start;
-}
-
-
-/* ---------- Menu Cards ---------- */
-
-.menu-item{
-    background:#ffffff;
-    border-radius:18px;
-    overflow:hidden;
-    box-shadow:0 5px 20px rgba(0,0,0,0.07);
-    transition:0.3s;
-}
-
-.menu-item:hover{
-    transform:translateY(-3px);
-    box-shadow:0 8px 25px rgba(0,0,0,0.10);
-}
-
-
-/* ---------- Food Images ---------- */
-
-.menu-image{
-    display:block;
-    width:100%;
-    aspect-ratio:16/10;
-    object-fit:cover;
-    background:#eeeeee;
-}
-
-
-/* ---------- Card Content ---------- */
-
-.menu-content{
-    padding:25px;
-}
-
-.menu-item h3{
-    margin:10px 0 12px;
-    font-family:Georgia, "Times New Roman", serif;
-    font-size:25px;
-    color:#222;
-}
-
-.menu-description{
-    font-family:Arial, Helvetica, sans-serif;
-    font-size:15px;
-    color:#666;
-    line-height:1.7;
-}
-
-.menu-category{
-    font-family:Arial, Helvetica, sans-serif;
-    font-size:12px;
-    color:#888;
-    text-transform:uppercase;
-    letter-spacing:2px;
-}
-
-.menu-price{
-    color:#6E8B5B;
-    font-family:Arial, Helvetica, sans-serif;
-    font-weight:bold;
-    font-size:23px;
-    margin-top:18px;
-}
-
-
-/* ---------- Allergens ---------- */
-
-.menu-allergens{
-    margin-top:20px;
-    padding-top:15px;
-    border-top:1px solid #eeeeee;
-    font-family:Arial, Helvetica, sans-serif;
-}
-
-.menu-allergens summary{
-    color:#6E8B5B;
-    font-size:13px;
-    cursor:pointer;
-    line-height:1.6;
-}
-
-.menu-allergens summary:hover{
-    color:#567046;
-}
-
-.menu-allergens p{
-    font-size:13px;
-    color:#666;
-    line-height:1.7;
-    background:#f8f6f2;
-    border-radius:8px;
-    padding:12px;
-    margin-bottom:0;
-}
-
-
-/* ---------- Mobile Devices ---------- */
-
-@media(max-width:700px){
-
-    #menu-list{
-        grid-template-columns:1fr;
-        gap:20px;
-    }
-
-    .menu-container{
-        padding:0 20px;
-    }
-
-    .menu-container h2{
-        font-size:32px;
-    }
-
-    .menu-header{
-        padding-top:100px;
-    }
-
-    .category-button{
-        padding:10px 15px;
-    }
-
-    .menu-content{
-        padding:22px;
-    }
-
-    .menu-item h3{
-        font-size:23px;
-    }
-
-    .menu-price{
-        font-size:21px;
-    }
-
-}
-
-
-/* ---------- Reduced Motion ---------- */
-
-@media(prefers-reduced-motion:reduce){
-
-    .menu-item,
-    .category-button{
-        transition:none;
-    }
-
-    .menu-item:hover{
-        transform:none;
-    }
-
-}
+.menu-header{text-align:center;padding:90px 20px 50px;position:relative}
+.back-link{position:absolute;top:25px;left:30px;color:#567046;text-decoration:none;font:15px Arial,sans-serif}
+.back-link:hover{text-decoration:underline}
+.menu-container{max-width:1200px;margin:0 auto 100px;padding:0 25px}
+.menu-container>h2{text-align:center;font-size:42px;margin-bottom:15px}
+.menu-intro,.demo-notice,.table-context{text-align:center;font:16px/1.7 Arial,sans-serif;color:#555}
+.demo-notice{font-size:13px;color:#675848;background:#f0e9dd;padding:12px;border-radius:10px}
+.table-context{color:#567046;font-weight:bold}
+#categories{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:35px 0}
+.category-button{border:1px solid #6E8B5B;border-radius:30px;background:transparent;color:#456034;padding:12px 20px;font:14px Arial,sans-serif;cursor:pointer}
+.category-button:hover,.category-button.active{background:#567046;color:#fff}
+.menu-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+#menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+.menu-item{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 5px 20px #00000012;display:flex;flex-direction:column;min-width:0}
+.menu-image{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#eee}
+.menu-content{padding:22px;display:flex;flex-direction:column;flex:1}
+.menu-item h3{margin:10px 0 12px;font-size:25px;color:#222;overflow-wrap:anywhere}
+.menu-description{font:15px/1.7 Arial,sans-serif;color:#666;margin:0 0 12px}
+.menu-category{font:12px Arial,sans-serif;color:#777;text-transform:uppercase;letter-spacing:2px;overflow-wrap:anywhere}
+.menu-price{color:#567046;font:bold 22px Arial,sans-serif;margin:12px 0}
+.menu-allergens{margin:12px 0 18px;padding-top:12px;border-top:1px solid #eee;font:13px/1.6 Arial,sans-serif}
+.menu-allergens summary{color:#456034;cursor:pointer}
+.menu-allergens p{background:#f8f6f2;border-radius:8px;padding:10px;color:#555;overflow-wrap:anywhere}
+.green-button{display:block;width:100%;box-sizing:border-box;border:0;border-radius:10px;background:#567046;color:#fff;cursor:pointer;padding:13px 15px;font:15px Arial,sans-serif}
+.green-button:hover{background:#435a34}
+.green-button:disabled{opacity:.55;cursor:not-allowed}
+.menu-content>.green-button{margin-top:auto}
+.cart{position:sticky;top:20px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 5px 20px #00000012;box-sizing:border-box;min-width:0;font:15px/1.6 Arial,sans-serif}
+.cart h2{font:26px Georgia,serif;margin:0 0 18px}
+.cart-row{display:flex;gap:8px;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
+.cart-row-name{flex:1;min-width:0;overflow-wrap:anywhere}
+.cart-row-price{font-size:13px;color:#666}
+.quantity-button{border:1px solid #ccd5c4;background:#f8f6f2;color:#34482a;border-radius:7px;min-width:32px;min-height:32px;font-size:17px;cursor:pointer}
+.quantity-button:disabled{opacity:.45;cursor:not-allowed}
+.cart-total{display:flex;justify-content:space-between;gap:8px;padding:18px 0;font-weight:bold}
+.cart-total strong{color:#567046;font-size:21px}
+#order-form{display:grid;gap:8px}
+#order-form label{font-weight:bold;font-size:14px}
+#order-form input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;font:16px Arial,sans-serif}
+#submit-order{margin-top:8px}
+.cart-note{font-size:12px;color:#666;margin:0}
+#order-message{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.error-text{color:#a63d3d}
+.success-text{color:#456034}
+@media(max-width:950px){.menu-layout{grid-template-columns:1fr 300px}#menu-list{grid-template-columns:1fr}}
+@media(max-width:700px){.menu-container{padding:0 18px}.menu-container>h2{font-size:32px}.menu-layout{display:flex;flex-direction:column}.menu-layout>*{width:100%;box-sizing:border-box}.cart{position:static}.menu-header{padding-top:100px}.category-button{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

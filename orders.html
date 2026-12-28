@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonsai | Testbestellungen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="orders.css?v=1">
+</head>
+<body>
+<header class="order-header">
+  <a href="admin.html" class="back-link">← Administration</a>
+  <h1 class="logo">bonsa<span class="i-wrapper"><span class="flower">🌸</span><span class="letter">i</span></span></h1>
+  <div class="tagline"><span class="line"></span><span class="text">Owner Administration</span><span class="line"></span></div>
+  <p>Unabhängiges Lernprojekt · Testbetrieb</p>
+</header>
+<section id="login-section" class="order-card login-area" hidden>
+  <h2>Inhaberzugang</h2>
+  <form id="login-form">
+    <label for="email">E-Mail-Adresse</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Passwort</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="primary" type="submit">Anmelden</button>
+  </form>
+  <p id="login-message" role="status"></p>
+</section>
+<main id="dashboard" hidden>
+  <div class="dashboard-title">
+    <div><h2>Bestellverwaltung</h2><p>Nur Testbestellungen. Keine echte Zahlung oder Küchenübermittlung.</p></div>
+    <button id="logout" type="button" class="secondary">Abmelden</button>
+  </div>
+  <p id="status-message" role="status" aria-live="polite"></p>
+  <section class="order-card">
+    <h3>Tagescode &amp; Bestellfreigabe</h3>
+    <p id="config-status"></p>
+    <form id="config-form">
+      <label for="day-code">Sechsstelliger Tagescode</label>
+      <div class="code-row">
+        <input id="day-code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off">
+        <button id="generate" type="button" class="secondary">Neuer Code</button>
+      </div>
+      <label class="check-line"><input id="enabled" type="checkbox"> Testbestellungen aktivieren</label>
+      <button class="primary" type="submit">Code und Freigabe speichern</button>
+    </form>
+    <p class="hint">Der gespeicherte Code gilt bis Mitternacht in Dresden. Nicht veröffentlichen. Geben Sie ihn nur an Testgäste weiter.</p>
+  </section>
+  <section class="order-card">
+    <h3>Tische</h3>
+    <p>Markieren Sie einen Testtisch als besetzt. Der Menülink kann später als QR-Code auf diesem Tisch verwendet werden.</p>
+    <div id="table-list" class="table-grid"></div>
+  </section>
+  <section class="order-card">
+    <div class="section-title"><h3>Testbestellungen</h3><button type="button" id="refresh" class="secondary">Aktualisieren</button></div>
+    <p class="hint">Aktualisiert ca. alle 8 Sekunden. Neueste 100 Bestellungen.</p>
+    <div id="order-list"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="orders.js?v=1"></script>
+</body>
+</html>

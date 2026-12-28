@@ -1,62 +1,45 @@
 <!DOCTYPE html>
 <html lang="de">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Bonsai | Speisekarte</title>
-
-    <link rel="icon"
-          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="menu.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonsai | Speisekarte</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="menu.css?v=order1">
 </head>
-
 <body>
-
 <header class="menu-header">
-
-    <a href="index.html" class="back-link">
-        ← Startseite
-    </a>
-
-    <h1 class="logo">
-        bonsa<span class="i-wrapper"><span class="flower">🌸</span><span class="letter">i</span></span>
-    </h1>
-
-    <div class="tagline">
-        <span class="line"></span>
-        <span class="text">Authentic Asian Kitchen</span>
-        <span class="line"></span>
-    </div>
-
+  <a href="index.html" class="back-link">← Startseite</a>
+  <h1 class="logo">bonsa<span class="i-wrapper"><span class="flower">🌸</span><span class="letter">i</span></span></h1>
+  <div class="tagline"><span class="line"></span><span class="text">Authentic Asian Kitchen</span><span class="line"></span></div>
 </header>
-
 <main class="menu-container">
-
-    <h2>Unsere Speisekarte</h2>
-
-    <p class="menu-intro">
-        Entdecken Sie die Vielfalt unserer asiatischen Küche.
-    </p>
-
-    <p class="demo-notice">
-        Demo-Speisekarte – keine echten Bestellungen möglich.
-    </p>
-
-    <div id="categories"></div>
-
-    <div id="menu-list">
-        Speisekarte wird geladen...
-    </div>
-
+  <h2>Unsere Speisekarte</h2>
+  <p class="menu-intro">Entdecken Sie die Vielfalt unserer asiatischen Küche.</p>
+  <p class="demo-notice">Unabhängiges Lernprojekt – nicht mit dem Restaurant verbunden. Keine echten Bestellungen oder Zahlungen.</p>
+  <p id="table-context" class="table-context"></p>
+  <div id="categories" aria-label="Kategorien"></div>
+  <div class="menu-layout">
+    <div id="menu-list" aria-live="polite">Speisekarte wird geladen…</div>
+    <aside class="cart" id="cart">
+      <h2>Ihre Auswahl</h2>
+      <div id="cart-items"></div>
+      <div class="cart-total"><span>Gesamtsumme</span><strong id="cart-total">0,00 €</strong></div>
+      <form id="order-form">
+        <label for="order-table">Tischnummer</label>
+        <input id="order-table" type="number" min="1" max="999" step="1" required placeholder="z. B. 4">
+        <label for="order-code">Sechsstelliger Tagescode</label>
+        <input id="order-code" type="password" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" autocomplete="off" placeholder="••••••" required>
+        <button id="submit-order" type="submit" class="green-button" disabled>Testbestellung senden</button>
+        <p class="cart-note">Das Personal muss jede Testbestellung bestätigen. Keine Onlinezahlung.</p>
+        <p id="order-message" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+  </div>
 </main>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
-<script src="menu.js"></script>
-
+<script src="menu.js?v=order1"></script>
 </body>
 </html>
