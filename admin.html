@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bonsai | Administration</title>
+
+    <link rel="icon"
+          href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<header class="admin-header">
+
+    <a href="index.html" class="back-link">
+        ← Startseite
+    </a>
+
+    <h1 class="logo">bonsa<span class="i-wrapper"><span class="flower">🌸</span><span class="letter">i</span></span></h1>
+
+    <div class="tagline">
+        <span class="line"></span>
+        <span class="text">Owner Administration</span>
+        <span class="line"></span>
+    </div>
+
+</header>
+
+
+<!-- LOGIN -->
+
+<section id="login-section" class="login-section">
+
+    <h2>Inhaberzugang</h2>
+
+    <p>Bitte melden Sie sich an.</p>
+
+    <form id="login-form">
+
+        <input type="email"
+               id="email"
+               placeholder="E-Mail-Adresse"
+               autocomplete="username"
+               required>
+
+        <input type="password"
+               id="password"
+               placeholder="Passwort"
+               autocomplete="current-password"
+               required>
+
+        <button type="submit">
+            Anmelden
+        </button>
+
+    </form>
+
+    <p id="login-message" role="status"></p>
+
+</section>
+
+
+<!-- OWNER DASHBOARD -->
+
+<main id="dashboard" hidden>
+
+    <div class="dashboard-header">
+
+        <div>
+            <h2>Administration</h2>
+            <p>Willkommen zurück!</p>
+        </div>
+
+        <button id="logout-button">
+            Abmelden
+        </button>
+
+    </div>
+
+    <nav class="admin-navigation">
+
+        <button data-panel="menu-panel">
+            Speisekarte
+        </button>
+
+        <button data-panel="settings-panel">
+            Restaurant
+        </button>
+
+        <a href="menu.html" target="_blank" rel="noopener">
+            Speisekarte ansehen ↗
+        </a>
+
+    </nav>
+
+    <p id="dashboard-message" role="status"></p>
+
+
+    <!-- MENU MANAGEMENT -->
+
+    <section id="menu-panel" class="admin-panel">
+
+        <h2>Speisekarte verwalten</h2>
+
+        <div class="admin-card">
+
+            <h3 id="form-title">Neues Gericht hinzufügen</h3>
+
+            <form id="menu-form">
+
+                <input type="hidden" id="item-id">
+
+                <label for="item-name">Name</label>
+                <input id="item-name" required>
+
+                <label for="item-category">Kategorie</label>
+                <input id="item-category" required>
+
+                <label for="item-description">Beschreibung</label>
+                <textarea id="item-description"></textarea>
+
+                <label for="item-price">Preis (€)</label>
+                <input type="number"
+                       id="item-price"
+                       min="0"
+                       step="0.01"
+                       required>
+
+                <label for="item-allergens">Allergene</label>
+                <input id="item-allergens">
+
+                <label for="item-image">Bild-URL</label>
+                <input type="url" id="item-image">
+
+                <label class="checkbox-label">
+
+                    <input type="checkbox"
+                           id="item-available"
+                           checked>
+
+                    Gericht verfügbar
+
+                </label>
+
+                <button type="submit">
+                    Gericht speichern
+                </button>
+
+                <button type="button"
+                        id="cancel-edit"
+                        class="secondary-button">
+                    Zurücksetzen
+                </button>
+
+            </form>
+
+        </div>
+
+        <h3>Aktuelle Gerichte</h3>
+
+        <div id="admin-menu-list"></div>
+
+    </section>
+
+
+    <!-- RESTAURANT SETTINGS -->
+
+    <section id="settings-panel"
+             class="admin-panel"
+             hidden>
+
+        <h2>Restaurantinformationen</h2>
+
+        <div class="admin-card">
+
+            <form id="settings-form">
+
+                <label for="restaurant-name">Restaurantname</label>
+                <input id="restaurant-name" required>
+
+                <label for="restaurant-slogan">Slogan</label>
+                <input id="restaurant-slogan">
+
+                <label for="restaurant-phone">Telefonnummer</label>
+                <input id="restaurant-phone">
+
+                <label for="restaurant-address">Adresse</label>
+                <textarea id="restaurant-address"></textarea>
+
+                <label for="restaurant-hours">Öffnungszeiten</label>
+                <textarea id="restaurant-hours"></textarea>
+
+                <label for="restaurant-announcement">Mitteilung</label>
+                <textarea id="restaurant-announcement"></textarea>
+
+                <button type="submit">
+                    Änderungen speichern
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
