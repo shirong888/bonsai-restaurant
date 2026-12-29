@@ -258,122 +258,82 @@
 
     <p class="reservation-notice">
 
-        Demo – derzeit sind keine echten
-        Reservierungen möglich.
+        Testversion – es werden ausschließlich
+        Beispieldaten gesendet. Keine echte Reservierung.
 
     </p>
 
     <form class="reservation-form"
-          id="reservation-form">
+          id="reservation-form"
+          action="https://formsubmit.co/YOUR-EMAIL-HERE"
+          method="POST">
+
+        <!-- EMAIL SETTINGS -->
+
+        <input type="hidden"
+               name="_subject"
+               value="TEST – Neue Tischreservierung | Bonsai">
+
+        <input type="hidden"
+               name="_template"
+               value="table">
+
+        <input type="hidden"
+               name="Status"
+               value="TEST – Keine echte Reservierung">
+
+        <!-- EXAMPLE RESERVATION DATA -->
 
         <input type="text"
-               placeholder="Ihr Name"
+               name="Name"
+               value="Testkunde"
                aria-label="Ihr Name"
-               required>
+               readonly>
 
         <input type="tel"
-               placeholder="Telefonnummer"
+               name="Telefon"
+               value="0000000000"
                aria-label="Telefonnummer"
-               required>
+               readonly>
 
         <input type="email"
-               placeholder="E-Mail-Adresse"
+               name="E-Mail"
+               value="test@example.com"
                aria-label="E-Mail-Adresse"
-               required>
+               readonly>
 
         <input type="date"
+               name="Datum"
+               value="2027-01-05"
                aria-label="Reservierungsdatum"
-               required>
+               readonly>
 
-        <select aria-label="Uhrzeit" required>
+        <input type="text"
+               name="Uhrzeit"
+               value="18:00 Uhr"
+               aria-label="Uhrzeit"
+               readonly>
 
-            <option value="">
-                Uhrzeit auswählen
-            </option>
+        <input type="text"
+               name="Personen"
+               value="4 Personen"
+               aria-label="Personenanzahl"
+               readonly>
 
-            <option>11:00</option>
-            <option>11:30</option>
-            <option>12:00</option>
-            <option>12:30</option>
-            <option>13:00</option>
-            <option>13:30</option>
-            <option>14:00</option>
-            <option>14:30</option>
+        <textarea name="Nachricht"
+                  aria-label="Besondere Wünsche oder Hinweise"
+                  readonly>Dies ist eine Testreservierung.</textarea>
 
-            <option>17:00</option>
-            <option>17:30</option>
-            <option>18:00</option>
-            <option>18:30</option>
-            <option>19:00</option>
-            <option>19:30</option>
-            <option>20:00</option>
-            <option>20:30</option>
-            <option>21:00</option>
+        <button type="submit"
+                id="reservation-button">
 
-        </select>
-
-        <select aria-label="Personenanzahl" required>
-
-            <option value="">
-                Personenanzahl auswählen
-            </option>
-
-            <option>1 Person</option>
-            <option>2 Personen</option>
-            <option>3 Personen</option>
-            <option>4 Personen</option>
-            <option>5 Personen</option>
-            <option>6 Personen</option>
-            <option>Mehr als 6 Personen</option>
-
-        </select>
-
-        <textarea
-            placeholder="Besondere Wünsche oder Hinweise"
-            aria-label="Besondere Wünsche oder Hinweise"></textarea>
-
-        <button type="button" id="reservation-button">
-
-            Reservierung anfragen
+            Testreservierung senden
 
         </button>
 
     </form>
 
 </section>
-
-
-<!-- ================= RESERVATION DEMO ================= -->
-
-<script>
-
-    const reservationForm =
-        document.getElementById("reservation-form");
-
-    reservationForm.addEventListener(
-        "submit",
-        function(event){
-
-            event.preventDefault();
-
-        }
-    );
-
-    document.getElementById("reservation-button")
-        .addEventListener("click", function(){
-
-            if(reservationForm.reportValidity()){
-
-                alert(
-                    "Dies ist eine Demo. " +
-                    "Es wurde keine Reservierung gesendet."
-                );
-
-            }
-
-        });
-
-</script>
 
 
 <!-- ================= SUPABASE ================= -->
