@@ -11,7 +11,13 @@
     const fresh = document.getElementById("reservation-new");
     const message = document.getElementById("reservation-message");
     const storageKey = "bonsai-reservation-pending-v1";
-    let pending = null, busy = false, completed = false;
+    const receiptKey = "bonsai-reservation-receipt-v1";
+    let pending = null, busy = false, completed = false, receipt = null, checking = false;
+    const receiptLabels = {
+      pending: "Wartet auf Freigabe.",
+      accepted: "Ihre Testreservierung wurde angenommen.",
+      declined: "Ihre Testreservierung wurde abgelehnt."
+    };
     const status = (text, kind = "") => {
       message.textContent = text;
       message.className = "reservation-result " + kind;
@@ -41,8 +47,17 @@
     const lockFields = locked => { for(const input of [name,date,time,guests]) input.disabled=locked; };
     const remember = () => { try { sessionStorage.setItem(storageKey,JSON.stringify(pending)); } catch (_) {} };
     const forget = () => { pending=null; try { sessionStorage.removeItem(storageKey); } catch (_) {} };
+    const forgetReceipt = () => { receipt=null; try { sessionStorage.removeItem(receiptKey); } catch (_) {} };
+    const rememberReceipt = () => { try { sessionStorage.setItem(receiptKey,JSON.stringify(receipt)); } catch (_) {} };
+    const showReceipt = (offline=false) => {
+      if(!receipt) return;
+      const label=receiptLabels[receipt.status]||"Status unbekannt.";
+      const kind=offline?"wait":receipt.status==="declined"?"error":receipt.status==="pending"?"wait":"success";
+      status("Testanfrage #"+receipt.id+" · "+label+" Keine echte Reservierung."+
+        (offline?" Status momentan nicht abrufbar; letzter bekannter Stand.":""),kind);
+    };
     const reset = (clearPending = true) => {
-      completed=false; if (clearPending) forget(); lockFields(false);
+      completed=false; if (clearPending) {forget();forgetReceipt();} lockFields(false);
       date.min=berlinDate(); date.max=offsetDate(date.min,90);
       name.value=""; date.value=offsetDate(date.min,1); populate(); guests.value="4";
       button.disabled=false; button.textContent="Testreservierung senden"; fresh.hidden=true; status("");
@@ -68,6 +83,37 @@
         status("Der Status der letzten Anfrage ist unklar. Prüfen Sie dieselbe Anfrage, um doppelte Einträge zu vermeiden.","wait");
       }
     } catch (_) {}
+    // Restore the last acknowledged request in this browser tab.
+    if(!pending) {
+      try {
+        const saved=JSON.parse(sessionStorage.getItem(receiptKey)||"null");
+        if(saved?.payload?.p_request_id && saved.id!=null && Object.hasOwn(receiptLabels,saved.status)) {
+          receipt=saved; completed=true;
+          name.value=saved.payload.p_test_name??"Testkunde";
+          date.value=saved.payload.p_date; populate(saved.payload.p_time.slice(0,5));
+          guests.value=String(saved.payload.p_guests);
+          lockFields(true);button.disabled=true;button.textContent="Testanfrage gespeichert";fresh.hidden=false;
+          showReceipt();
+        }
+      } catch (_) {}
+    }
+    async function checkReceipt() {
+      const current=receipt;
+      if(!current||current.status!=="pending"||checking||document.hidden) return;
+      checking=true;
+      try {
+        const {data,error}=await withTimeout(db.rpc("bonsai_get_reservation_status",{p_request_id:current.payload.p_request_id}),12000);
+        if(receipt!==current) return;
+        if(error||!data?.ok||String(data.id)!==String(current.id)||!Object.hasOwn(receiptLabels,data.status)) throw error||new Error("Status nicht verfügbar");
+        current.status=data.status;rememberReceipt();showReceipt();
+      } catch(error) {
+        if(receipt===current)showReceipt(true);
+      } finally {checking=false;}
+    }
+    // A receipt check is read-only and never creates another reservation.
+    setInterval(checkReceipt,5000);
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkReceipt();});
+    checkReceipt();
     date.addEventListener("change",()=>populate());
     fresh.addEventListener("click",()=>reset());
     form.addEventListener("submit",e=>{e.preventDefault(); send();});
@@ -94,10 +140,11 @@
           status(data.message||"Die Testanfrage wurde nicht gespeichert.","error");
           button.textContent="Testreservierung senden";
         } else if(data?.ok===true && data.id!=null) {
-          completed=true; forget();
-          const label={pending:"Wartet auf Freigabe.",accepted:"Im Test angenommen.",declined:"Im Test abgelehnt."}[data.status]||"";
-          status("✓ Testanfrage #"+data.id+" gespeichert. "+label+" Keine echte Reservierung.","success");
-          button.textContent="Testanfrage gespeichert"; fresh.hidden=false;
+          completed=true;
+          receipt={id:data.id,status:Object.hasOwn(receiptLabels,data.status)?data.status:"pending",payload:{...pending}};
+          rememberReceipt();forget();showReceipt();
+          button.textContent="Testanfrage gespeichert";fresh.hidden=false;
+          checkReceipt();
         } else throw new Error("Unbekannte Antwort");
       } catch(error) {
         console.error("Test reservation:",error);

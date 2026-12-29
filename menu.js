@@ -27,6 +27,71 @@ function message(text, error=false) {
   orderMessage.textContent = text;
   orderMessage.className = error ? "error-text" : "success-text";
 }
+// Only random private submission tokens from this browser tab are checked.
+// We do not expose the order list or need to store the daily code.
+const orderReceiptKey="bonsai-order-receipts-v1";
+const orderLabels={pending:"Wartet auf Bestätigung des Personals",accepted:"Testbestellung angenommen",rejected:"Testbestellung abgelehnt",served:"Serviert (Test)",paid:"Bezahlt (Test)"};
+const terminalOrderStatuses=new Set(["rejected","paid"]);
+let receipts=[],checkingStatus=false,statusOffline=false;
+try {
+  const saved=JSON.parse(sessionStorage.getItem(orderReceiptKey)||"[]");
+  if(Array.isArray(saved))receipts=saved.filter(r=>typeof r.token==="string"&&r.id!=null&&Object.hasOwn(orderLabels,r.status)).slice(0,10);
+} catch (_) {}
+const receiptSection=el("section");
+receiptSection.id="customer-order-status";
+receiptSection.setAttribute("aria-live","polite");
+receiptSection.hidden=true;
+orderForm.after(receiptSection);
+function saveReceipts(){
+  try{sessionStorage.setItem(orderReceiptKey,JSON.stringify(receipts));}catch(_){}
+}
+function renderReceipts(){
+  receiptSection.hidden=receipts.length===0;
+  receiptSection.replaceChildren();
+  if(!receipts.length)return;
+  receiptSection.append(el("h3","","Ihre Testbestellungen"));
+  if(statusOffline)receiptSection.append(el("p","error-text","Live-Status momentan nicht abrufbar. Letzter bekannter Stand:"));
+  for(const r of receipts){
+    const row=el("div","cart-row");
+    const content=el("div","cart-row-name");
+    const style=r.status==="rejected"?"error-text":r.status==="pending"?"cart-row-price":"success-text";
+    content.append(el("strong","","Testbestellung #"+r.id),el("div",style,orderLabels[r.status]));
+    if(Number.isFinite(r.total))content.append(el("div","cart-row-price",currency.format(r.total)));
+    row.append(content);receiptSection.append(row);
+  }
+}
+function rememberOrder(data,token){
+  const existing=receipts.find(r=>r.token===token);
+  if(!existing)receipts.unshift({token,id:data.order_id,total:Number(data.total),status:"pending"});
+  receipts=receipts.slice(0,10);saveReceipts();renderReceipts();checkOrders();
+}
+async function statusTimeout(promise,ms){
+  let timer;
+  try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error("timeout")),ms);})]);}
+  finally{clearTimeout(timer);}
+}
+async function checkOrders(){
+  if(checkingStatus||document.hidden)return;
+  const active=receipts.filter(r=>!terminalOrderStatuses.has(r.status)).map(r=>r.token);
+  if(!active.length)return;
+  checkingStatus=true;
+  try{
+    const {data,error}=await statusTimeout(db.rpc("bonsai_get_order_statuses",{p_request_ids:active}),12000);
+    if(error||!data?.ok||!Array.isArray(data.orders))throw error||new Error("Status nicht verfügbar");
+    let changed=statusOffline;statusOffline=false;
+    for(const result of data.orders){
+      const r=receipts.find(x=>x.token===result.request_id&&String(x.id)===String(result.order_id));
+      if(r&&Object.hasOwn(orderLabels,result.status)&&r.status!==result.status){r.status=result.status;changed=true;}
+    }
+    if(changed){saveReceipts();renderReceipts();}
+  }catch(error){if(!statusOffline){statusOffline=true;renderReceipts();}}
+  finally{checkingStatus=false;}
+}
+renderReceipts();
+setInterval(checkOrders,5000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkOrders();});
+checkOrders();
+
 async function loadMenu() {
   try {
     const {data,error} = await db.from("menu_items").select("*").eq("available",true).order("id",{ascending:true});
@@ -118,8 +183,9 @@ orderForm.addEventListener("submit",async event=>{
     if(!data?.ok){message(data?.message||"Bestellung nicht möglich.",true);return}
     const expected=[...cart.values()].reduce((s,x)=>s+Number(x.item.price)*x.quantity,0);
     const changed=Math.round(expected*100)!==Math.round(Number(data.total)*100);
+    rememberOrder(data,requestId);
     cart.clear();requestId=null;requestSignature=null;codeInput.value="";
-    message("Testbestellung #"+data.order_id+" eingegangen · "+currency.format(Number(data.total))+".\nWartet auf Bestätigung des Personals."+(changed?" Der aktuelle Datenbankpreis wurde verwendet.":""),false);
+    message("Testbestellung #"+data.order_id+" gespeichert. Status siehe unten."+(changed?" Der aktuelle Datenbankpreis wurde verwendet.":""),false);
   }catch(error){
     console.error(error);message("Übertragung nicht bestätigt. Bitte erneut mit unverändertem Warenkorb versuchen.",true);
   }finally{busy=false;tableInput.disabled=false;codeInput.disabled=false;renderCart()}
