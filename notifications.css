@@ -18,3 +18,14 @@
 .bn-sound:disabled{opacity:.55;cursor:not-allowed}
 .bn-info{font:13px/1.5 Arial,Helvetica,sans-serif;color:#666;margin:12px 0 0}
 @media(max-width:600px){.bonsai-notifications{padding:15px}.bn-counters{grid-template-columns:1fr}.bn-header h3{font-size:21px}}
+
+.bn-day-toolbar{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    margin:15px 0 8px;font:15px Arial,Helvetica,sans-serif;
+}
+.bn-day-toolbar label{font-weight:bold;color:#456034}
+.bn-day-toolbar select{
+    font:15px Arial,Helvetica,sans-serif;max-width:100%;
+    padding:10px 12px;border:1px solid #cbd9c3;border-radius:9px;
+    background:#f8faf6;color:#38502d;
+}

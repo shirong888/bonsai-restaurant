@@ -6,6 +6,29 @@
   };
   const dateFormat=new Intl.DateTimeFormat("de-DE",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/Berlin"});
   let owner=false,busy=false,loading=false,timer=null,generation=0;
+  let viewRevision=0,refreshAgain=false,lastQueryKey="";
+  const reservationView=$("reservation-view");
+  function reservationQuery(view,day){
+    let query=db.from("bonsai_reservations").select("id,test_name,reservation_date,reservation_time,guests,status,created_at");
+    if(view==="today")query=BonsaiDaily.filterToday(query,day);
+    if(view==="upcoming")return query.gte("reservation_date",day.date)
+      .in("status",["pending","accepted"]).order("reservation_date").order("reservation_time").limit(100);
+    if(view==="open")query=query.eq("status","pending");
+    return query.order("id",{ascending:false}).limit(100);
+  }
+  function reservationHint(view,day){
+    if(view==="today")return "Heute eingegangen · "+day.label+" · Automatischer Tageswechsel um 00:00 Uhr (Dresden).";
+    if(view==="upcoming")return "Heutige und zukünftige Termine, auch aus früheren Tagen (max. 100).";
+    if(view==="open")return "Alle offenen Testanfragen, auch aus früheren Tagen (max. 100).";
+    return "Verlauf · Neueste 100 gespeicherte Testanfragen.";
+  }
+  reservationView.value="today";
+  reservationView.addEventListener("change",()=>{
+    viewRevision++;$("reservation-list").replaceChildren();
+    $("reservation-view-hint").textContent=reservationHint(reservationView.value,BonsaiDaily.today());
+    refresh();
+  });
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
   function notify(text,error=false,id="status-message"){
     $(id).textContent=text;$(id).className=error?"error-text":"success-text";
   }
@@ -81,21 +104,32 @@
   });
   $("refresh").onclick=refresh;
   async function refresh(){
-    if(!owner||busy||loading)return;
-    loading=true;const current=generation;
+    if(!owner)return;
+    if(busy||loading){refreshAgain=true;return;}
+    loading=true;const current=generation,revision=viewRevision,view=reservationView.value,day=BonsaiDaily.today();
+    const queryKey=view+":"+((view==="today"||view==="upcoming")?day.date:"");
+    if(queryKey!==lastQueryKey){
+      lastQueryKey=queryKey;
+      $("reservation-list").replaceChildren(el("p","","Wird geladen …"));
+    }
+    $("reservation-view-hint").textContent=reservationHint(view,day);
     try{
-      const {data,error}=await db.from("bonsai_reservations")
-        .select("id,test_name,reservation_date,reservation_time,guests,status,created_at")
-        .order("id",{ascending:false}).limit(100);
+      const {data,error}=await reservationQuery(view,day);
       if(!owner||current!==generation)return;
       if(error)throw error;
+      if(viewRevision!==revision||((view==="today"||view==="upcoming")&&BonsaiDaily.today().date!==day.date)){refreshAgain=true;return;}
       render(data||[]);
-    }catch(error){if(owner&&current===generation)notify("Aktualisierung fehlgeschlagen: "+error.message,true);}
-    finally{if(current===generation)loading=false;}
+    }catch(error){
+      if(owner&&current===generation){
+        if(revision===viewRevision&&queryKey===lastQueryKey)$("reservation-list").replaceChildren(el("p","","Reservierungsliste momentan nicht abrufbar."));
+        notify("Aktualisierung fehlgeschlagen: "+error.message,true);
+      }
+    }
+    finally{if(current===generation){loading=false;if(refreshAgain){refreshAgain=false;refresh();}}}
   }
   function render(rows){
     const list=$("reservation-list");list.replaceChildren();
-    if(!rows.length){list.append(el("p","","Noch keine Testreservierungen."));return;}
+    if(!rows.length){list.append(el("p","",reservationView.value==="today"?"Heute noch keine Testreservierungen.":"Keine Testreservierungen in dieser Ansicht."));return;}
     const labels={pending:"Wartet auf Freigabe",accepted:"Angenommen (Test)",declined:"Abgelehnt (Test)"};
     for(const row of rows){
       const entry=el("article","order-entry "+(row.status==="pending"?"pending":""));
