@@ -12,10 +12,12 @@
           href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
 
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="admin.css?v=2">
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header class="admin-header">
 
@@ -78,24 +80,36 @@
             <p>Willkommen zurück!</p>
         </div>
 
-        <button id="logout-button">
+        <button id="logout-button" type="button">
             Abmelden
         </button>
 
     </div>
 
+
+    <!-- NAVIGATION -->
+
     <nav class="admin-navigation">
 
-        <button data-panel="menu-panel">
+        <button type="button" data-panel="menu-panel">
             Speisekarte
         </button>
 
-        <button data-panel="settings-panel">
+        <button type="button" data-panel="settings-panel">
             Restaurant
         </button>
 
-        <a href="menu.html" target="_blank" rel="noopener">
+        <a href="orders.html" class="orders-link">
+            Bestellverwaltung
+        </a>
+
+        <a href="menu.html"
+           target="_blank"
+           rel="noopener"
+           class="preview-link">
+
             Speisekarte ansehen ↗
+
         </a>
 
     </nav>
@@ -111,7 +125,9 @@
 
         <div class="admin-card">
 
-            <h3 id="form-title">Neues Gericht hinzufügen</h3>
+            <h3 id="form-title">
+                Neues Gericht hinzufügen
+            </h3>
 
             <form id="menu-form">
 
@@ -123,10 +139,14 @@
                 <label for="item-category">Kategorie</label>
                 <input id="item-category" required>
 
-                <label for="item-description">Beschreibung</label>
+                <label for="item-description">
+                    Beschreibung
+                </label>
+
                 <textarea id="item-description"></textarea>
 
                 <label for="item-price">Preis (€)</label>
+
                 <input type="number"
                        id="item-price"
                        min="0"
@@ -137,6 +157,7 @@
                 <input id="item-allergens">
 
                 <label for="item-image">Bild-URL</label>
+
                 <input type="url" id="item-image">
 
                 <label class="checkbox-label">
@@ -156,7 +177,9 @@
                 <button type="button"
                         id="cancel-edit"
                         class="secondary-button">
+
                     Zurücksetzen
+
                 </button>
 
             </form>
@@ -182,22 +205,40 @@
 
             <form id="settings-form">
 
-                <label for="restaurant-name">Restaurantname</label>
+                <label for="restaurant-name">
+                    Restaurantname
+                </label>
+
                 <input id="restaurant-name" required>
 
-                <label for="restaurant-slogan">Slogan</label>
+                <label for="restaurant-slogan">
+                    Slogan
+                </label>
+
                 <input id="restaurant-slogan">
 
-                <label for="restaurant-phone">Telefonnummer</label>
+                <label for="restaurant-phone">
+                    Telefonnummer
+                </label>
+
                 <input id="restaurant-phone">
 
-                <label for="restaurant-address">Adresse</label>
+                <label for="restaurant-address">
+                    Adresse
+                </label>
+
                 <textarea id="restaurant-address"></textarea>
 
-                <label for="restaurant-hours">Öffnungszeiten</label>
+                <label for="restaurant-hours">
+                    Öffnungszeiten
+                </label>
+
                 <textarea id="restaurant-hours"></textarea>
 
-                <label for="restaurant-announcement">Mitteilung</label>
+                <label for="restaurant-announcement">
+                    Mitteilung
+                </label>
+
                 <textarea id="restaurant-announcement"></textarea>
 
                 <button type="submit">
@@ -211,6 +252,9 @@
     </section>
 
 </main>
+
+
+<!-- SCRIPTS -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
