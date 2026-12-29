@@ -1,0 +1,20 @@
+/* Scoped to the owner dashboard notification panel. */
+#bonsai-notifications[hidden]{display:none!important}
+.bonsai-notifications{
+    box-sizing:border-box;width:100%;margin:20px auto 28px;padding:20px;
+    background:#fff;border:1px solid #e1e6dc;border-radius:16px;
+    box-shadow:0 6px 20px rgba(0,0,0,.06);
+    color:#222;font-family:Arial,Helvetica,sans-serif;text-align:left;
+}
+.bn-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bn-header h3{margin:0;font:normal 24px Georgia,"Times New Roman",serif;color:#222}
+.bn-counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bn-counter{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border:1px solid #dfe7d9;background:#f8faf6;border-radius:11px;text-decoration:none;color:#405435;font-size:15px;line-height:1.4}
+.bn-counter:hover{background:#edf3e8}
+.bn-badge{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;padding:0 7px;border-radius:18px;background:#dfe8d8;color:#405435;font-size:15px;font-weight:bold;box-sizing:border-box;font-variant-numeric:tabular-nums}
+.bn-badge.bn-new{background:#a84c4c;color:#fff}
+.bn-sound{border:1px solid #cbd9c3;border-radius:9px;padding:10px 14px;background:#e8efe2;color:#38502d;font:14px Arial,sans-serif;cursor:pointer}
+.bn-sound[aria-pressed=true]{background:#567046;color:#fff;border-color:#567046}
+.bn-sound:disabled{opacity:.55;cursor:not-allowed}
+.bn-info{font:13px/1.5 Arial,Helvetica,sans-serif;color:#666;margin:12px 0 0}
+@media(max-width:600px){.bonsai-notifications{padding:15px}.bn-counters{grid-template-columns:1fr}.bn-header h3{font-size:21px}}
