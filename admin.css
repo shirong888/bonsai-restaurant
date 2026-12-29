@@ -1,9 +1,12 @@
 
-/* ---------- General ---------- */
+/* ================= GENERAL ================= */
 
 [hidden]{
     display:none !important;
 }
+
+
+/* ================= HEADER ================= */
 
 .admin-header{
     text-align:center;
@@ -25,7 +28,7 @@
 }
 
 
-/* ---------- Login ---------- */
+/* ================= LOGIN ================= */
 
 .login-section{
     max-width:420px;
@@ -48,7 +51,7 @@
 }
 
 
-/* ---------- Dashboard ---------- */
+/* ================= DASHBOARD ================= */
 
 #dashboard{
     max-width:1100px;
@@ -73,20 +76,56 @@
     color:#666;
 }
 
+
+/* ================= NAVIGATION ================= */
+
 .admin-navigation{
     display:flex;
     flex-wrap:wrap;
+    align-items:center;
     gap:12px;
     margin:25px 0;
 }
 
-.admin-navigation a{
+.admin-navigation button,
+.admin-navigation .orders-link{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:#6E8B5B;
+    color:#ffffff;
+    border:none;
+    border-radius:9px;
+    padding:13px 20px;
+    font:15px Arial, sans-serif;
+    text-decoration:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.admin-navigation .orders-link:visited{
+    color:#ffffff;
+}
+
+.admin-navigation button:hover,
+.admin-navigation .orders-link:hover{
+    background:#567046;
+}
+
+.admin-navigation .preview-link{
     display:inline-block;
     color:#6E8B5B;
     text-decoration:none;
     padding:12px 15px;
     font:15px Arial, sans-serif;
 }
+
+.admin-navigation .preview-link:hover{
+    text-decoration:underline;
+}
+
+
+/* ================= ADMIN PANELS ================= */
 
 .admin-panel h2{
     font-size:32px;
@@ -101,7 +140,7 @@
 }
 
 
-/* ---------- Forms ---------- */
+/* ================= FORMS ================= */
 
 #login-form,
 #menu-form,
@@ -119,11 +158,11 @@
     width:100%;
     box-sizing:border-box;
     padding:14px;
-    border:1px solid #ddd;
+    border:1px solid #dddddd;
     border-radius:9px;
     font:16px Arial, sans-serif;
     background:#ffffff;
-    color:#333;
+    color:#333333;
 }
 
 #menu-form textarea,
@@ -139,6 +178,7 @@
 #settings-form textarea:focus{
     outline:none;
     border-color:#6E8B5B;
+    box-shadow:0 0 0 3px rgba(110,139,91,0.12);
 }
 
 #menu-form label,
@@ -154,7 +194,7 @@
 }
 
 
-/* ---------- Buttons ---------- */
+/* ================= BUTTONS ================= */
 
 #dashboard button,
 #login-form button{
@@ -181,7 +221,11 @@
 
 #dashboard .secondary-button{
     background:#eeeeee;
-    color:#444;
+    color:#444444;
+}
+
+#dashboard .secondary-button:hover{
+    background:#dddddd;
 }
 
 #dashboard .delete-button{
@@ -193,7 +237,7 @@
 }
 
 
-/* ---------- Menu Management ---------- */
+/* ================= MENU MANAGEMENT ================= */
 
 #admin-menu-list{
     display:grid;
@@ -211,6 +255,7 @@
 .admin-menu-item h3{
     margin:0 0 12px;
     font-size:23px;
+    overflow-wrap:anywhere;
 }
 
 .admin-menu-item p{
@@ -240,7 +285,7 @@
 }
 
 
-/* ---------- Messages ---------- */
+/* ================= MESSAGES ================= */
 
 #login-message,
 #dashboard-message{
@@ -254,7 +299,16 @@
 }
 
 
-/* ---------- Mobile ---------- */
+/* ================= ACCESSIBILITY ================= */
+
+button:focus-visible,
+a:focus-visible{
+    outline:3px solid #567046;
+    outline-offset:3px;
+}
+
+
+/* ================= MOBILE ================= */
 
 @media(max-width:700px){
 
@@ -271,8 +325,22 @@
         font-size:26px;
     }
 
+    .dashboard-header{
+        flex-wrap:wrap;
+    }
+
     .admin-panel h2{
         font-size:26px;
+    }
+
+    .admin-navigation{
+        gap:10px;
+    }
+
+    .admin-navigation button,
+    .admin-navigation .orders-link{
+        padding:12px 15px;
+        font-size:14px;
     }
 
     #admin-menu-list{
@@ -285,6 +353,16 @@
 
     #dashboard{
         padding:0 20px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    #dashboard button,
+    #login-form button,
+    .admin-navigation .orders-link{
+        transition:none;
     }
 
 }
