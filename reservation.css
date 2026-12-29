@@ -1,0 +1,36 @@
+#reservation .reservation-form label {
+    text-align:left;
+    font:600 14px Arial,Helvetica,sans-serif;
+    color:#456034;
+}
+#reservation .reservation-notice {
+    color:#735b35;
+    font-size:15px;
+}
+#reservation .reservation-result {
+    margin:0;
+    font:15px/1.6 Arial,Helvetica,sans-serif;
+    overflow-wrap:anywhere;
+}
+#reservation .reservation-result:empty {display:none}
+#reservation .reservation-result.success {
+    padding:15px;
+    background:#e9f2e3;
+    border-radius:10px;
+    color:#39502d;
+}
+#reservation .reservation-result.error {
+    padding:15px;
+    background:#fff0ed;
+    border-radius:10px;
+    color:#8d3e35;
+}
+#reservation .reservation-result.wait {
+    padding:15px;
+    background:#fff8e6;
+    border-radius:10px;
+    color:#74581e;
+}
+#reservation button:disabled {opacity:.55;cursor:not-allowed}
+#reservation .reservation-new {background:#e8eee3;color:#456034}
+#reservation [hidden] {display:none!important}
