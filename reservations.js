@@ -85,7 +85,7 @@
     loading=true;const current=generation;
     try{
       const {data,error}=await db.from("bonsai_reservations")
-        .select("id,reservation_date,reservation_time,guests,status,created_at")
+        .select("id,test_name,reservation_date,reservation_time,guests,status,created_at")
         .order("id",{ascending:false}).limit(100);
       if(!owner||current!==generation)return;
       if(error)throw error;
@@ -102,6 +102,7 @@
       const day=row.reservation_date.split("-").reverse().join(".");
       entry.append(el("h4","","Testanfrage #"+row.id),
         el("div","summary",labels[row.status]||row.status),
+        el("p","","Testname: "+(row.test_name||"Testkunde")),
         el("p","",day+" · "+row.reservation_time.slice(0,5)+" Uhr · "+row.guests+" "+(row.guests===1?"Person":"Personen")),
         el("div","meta","Eingegangen: "+dateFormat.format(new Date(row.created_at))));
       if(row.status==="pending"){

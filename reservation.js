@@ -3,6 +3,7 @@
   const init = () => {
     const form = document.getElementById("reservation-form");
     if (!form) return;
+    const name = document.getElementById("reservation-name");
     const date = document.getElementById("reservation-date");
     const time = document.getElementById("reservation-time");
     const guests = document.getElementById("reservation-guests");
@@ -37,13 +38,13 @@
       }
       time.value=selected;
     };
-    const lockFields = locked => { for(const input of [date,time,guests]) input.disabled=locked; };
+    const lockFields = locked => { for(const input of [name,date,time,guests]) input.disabled=locked; };
     const remember = () => { try { sessionStorage.setItem(storageKey,JSON.stringify(pending)); } catch (_) {} };
     const forget = () => { pending=null; try { sessionStorage.removeItem(storageKey); } catch (_) {} };
     const reset = (clearPending = true) => {
       completed=false; if (clearPending) forget(); lockFields(false);
       date.min=berlinDate(); date.max=offsetDate(date.min,90);
-      date.value=offsetDate(date.min,1); populate(); guests.value="4";
+      name.value=""; date.value=offsetDate(date.min,1); populate(); guests.value="4";
       button.disabled=false; button.textContent="Testreservierung senden"; fresh.hidden=true; status("");
     };
     const withTimeout = async (promise, ms) => {
@@ -62,7 +63,7 @@
       const saved=JSON.parse(sessionStorage.getItem(storageKey)||"null");
       if(saved && typeof saved.p_request_id==="string" && typeof saved.p_date==="string"
         && typeof saved.p_time==="string" && Number.isInteger(saved.p_guests)) {
-        pending=saved; date.value=saved.p_date; populate(saved.p_time.slice(0,5)); guests.value=String(saved.p_guests);
+        pending=saved; name.value=saved.p_test_name??"Testkunde"; date.value=saved.p_date; populate(saved.p_time.slice(0,5)); guests.value=String(saved.p_guests);
         lockFields(true); button.textContent="Dieselbe Anfrage erneut prüfen";
         status("Der Status der letzten Anfrage ist unklar. Prüfen Sie dieselbe Anfrage, um doppelte Einträge zu vermeiden.","wait");
       }
@@ -76,13 +77,17 @@
       if(busy||completed) return;
       if(!pending) {
         if(!form.reportValidity()) return;
-        pending={p_request_id:crypto.randomUUID(),p_date:date.value,p_time:time.value+":00",p_guests:Number(guests.value)};
+        const testName=name.value.trim();
+        if(!/^[\p{L}][\p{L} _-]{0,39}$/u.test(testName)) {
+          status("Bitte einen erfundenen Testnamen mit 1–40 Buchstaben, Leerzeichen, Bindestrichen oder Unterstrichen eingeben.","error"); return;
+        }
+        pending={p_test_name:testName,p_request_id:crypto.randomUUID(),p_date:date.value,p_time:time.value+":00",p_guests:Number(guests.value)};
         remember();
       }
       busy=true; lockFields(true); button.disabled=true; button.textContent="Anfrage wird geprüft …";
       status("Bitte warten. Ihre Testanfrage wird gespeichert oder geprüft.","wait");
       try {
-        const {data,error}=await withTimeout(db.rpc("bonsai_submit_reservation",pending),12000);
+        const {data,error}=await withTimeout(db.rpc(Object.hasOwn(pending,"p_test_name")?"bonsai_submit_named_reservation":"bonsai_submit_reservation",pending),12000);
         if(error) throw error;
         if(data?.ok===false) {
           forget(); lockFields(false);
