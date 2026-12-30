@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonsai | Bewertungen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="orders.css?v=1">
+  <link rel="stylesheet" href="notifications.css?v=2">
+  <link rel="stylesheet" href="reviews.css?v=1">
+</head>
+<body>
+<header class="order-header">
+  <a href="admin.html" class="back-link">← Administration</a>
+  <h1 class="logo">bonsa<span class="i-wrapper"><span class="flower">🌸</span><span class="letter">i</span></span></h1>
+  <div class="tagline"><span class="line"></span><span class="text">Owner Administration</span><span class="line"></span></div>
+  <p>Unabhängiges Lernprojekt · Testbetrieb</p>
+  <p id="startup-message" role="status">Verbindung wird hergestellt …</p>
+</header>
+<section id="login-section" class="order-card login-area" hidden>
+  <h2>Inhaberzugang</h2>
+  <form id="login-form">
+    <label for="email">E-Mail-Adresse</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Passwort</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="primary" type="submit">Anmelden</button>
+  </form>
+  <p id="login-message" role="status"></p>
+</section>
+<main id="dashboard" class="review-editor" hidden>
+  <div class="dashboard-title">
+    <div><h2>Bewertungen</h2><p>Manuell gepflegte Google-Bewertung und ausgewählte Rezensionen.</p></div>
+    <button id="logout" type="button" class="secondary">Abmelden</button>
+  </div>
+  <p id="status-message" role="status" aria-live="polite"></p>
+  <section class="order-card">
+    <h3>Google-Gesamtbewertung</h3>
+    <p class="review-owner-notice">Tragen Sie nur die tatsächlich auf Google Maps angezeigte Gesamtbewertung und Gesamtzahl ein. Die Anzeige nennt das Datum der letzten Prüfung. Es werden keine Live-Daten abgerufen.</p>
+    <form id="review-settings-form" class="review-form">
+      <label for="overall-rating">Gesamtbewertung (1–5)</label>
+      <input id="overall-rating" type="number" min="1" max="5" step="0.1" placeholder="z. B. 4,5">
+      <label for="overall-count">Gesamtzahl der Bewertungen</label>
+      <input id="overall-count" type="number" min="1" max="2147483647" step="1">
+      <label for="checked-on">Zuletzt auf Google Maps geprüft am</label>
+      <input id="checked-on" type="date">
+      <label for="maps-url">Link zum Google-Maps-Eintrag</label>
+      <input id="maps-url" type="url" placeholder="https://maps.app.goo.gl/…">
+      <label class="check-line"><input id="reviews-enabled" type="checkbox"> Bewertungsbereich auf der Homepage veröffentlichen</label>
+      <button id="save-settings" class="primary" type="submit">Bewertung speichern</button>
+    </form>
+  </section>
+  <section class="order-card">
+    <h3 id="quote-form-title">Ausgewählte Rezension hinzufügen</h3>
+    <p class="review-owner-notice">Verwenden Sie ausschließlich echte, unveränderte Zitate, deren Veröffentlichung Sie rechtmäßig vornehmen dürfen. Keine erfundenen Bewertungen; die Auswahl wird auf der Homepage ausdrücklich als positiv gekennzeichnet.</p>
+    <form id="quote-form" class="review-form">
+      <input type="hidden" id="quote-id">
+      <label for="quote-author">Anzeigename des Verfassers</label>
+      <input id="quote-author" maxlength="80" required>
+      <label for="quote-stars">Sterne</label>
+      <select id="quote-stars" required><option value="5">5 Sterne</option><option value="4">4 Sterne</option></select>
+      <label for="quote-text">Erlaubtes Originalzitat (maximal 500 Zeichen)</label>
+      <textarea id="quote-text" maxlength="500" required></textarea>
+      <label for="quote-url">Link zur ursprünglichen Google-Rezension bzw. zum Eintrag</label>
+      <input id="quote-url" type="url" placeholder="https://maps.app.goo.gl/…" required>
+      <label for="quote-order">Anzeigereihenfolge (kleinste Zahl zuerst)</label>
+      <input id="quote-order" type="number" min="0" max="999" step="1" value="0" required>
+      <label class="check-line"><input id="quote-permission" type="checkbox" required> Ich bin berechtigt, dieses Zitat mit der Urheberangabe hier zu veröffentlichen.</label>
+      <label class="check-line"><input id="quote-published" type="checkbox"> Rezension im Bereich anzeigen</label>
+      <div class="actions">
+        <button id="save-quote" class="primary" type="submit">Rezension speichern</button>
+        <button id="cancel-quote" class="secondary" type="button">Zurücksetzen</button>
+      </div>
+    </form>
+  </section>
+  <section class="order-card">
+    <div class="section-title"><h3>Gespeicherte Rezensionen</h3><button id="refresh" class="secondary" type="button">Aktualisieren</button></div>
+    <div id="review-list"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="daily-view.js?v=1"></script>
+<script src="reviews-admin.js?v=1"></script>
+<script src="notifications.js?v=3"></script>
+</body>
+</html>

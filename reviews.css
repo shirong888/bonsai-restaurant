@@ -1,0 +1,41 @@
+/* Public review carousel */
+.bonsai-reviews[hidden],.review-controls[hidden],.review-editor[hidden]{display:none!important}
+.bonsai-reviews{box-sizing:border-box;max-width:900px;margin:90px auto;padding:0 25px;text-align:center;color:#222}
+.bonsai-reviews h2{font:normal 42px Georgia,"Times New Roman",serif;margin:0 0 24px}
+.review-rating{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:24px}
+.review-stars{position:relative;display:inline-block;font:29px/1.2 Arial,sans-serif;letter-spacing:3px;color:#c4c0b8;white-space:nowrap;user-select:none}
+.review-stars-fill{position:absolute;left:0;top:0;overflow:hidden;color:#b38a30;white-space:nowrap;width:100%}
+.review-rating strong{font:normal 34px Georgia,serif;color:#456034}
+.review-meta,.review-filter-note,.review-caption{font:14px/1.6 Arial,sans-serif;color:#666;margin:0}
+.review-viewport{overflow:hidden;border-radius:16px;margin:25px auto 15px;background:#fff;box-shadow:0 8px 26px #22222212}
+.review-track{display:flex;align-items:stretch;transition:transform .65s ease}
+.review-slide{flex:0 0 100%;min-width:0;box-sizing:border-box;padding:32px clamp(20px,5vw,58px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px}
+.review-slide blockquote{margin:0;color:#333;font:19px/1.75 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;white-space:pre-wrap}
+.review-slide .review-stars{font-size:23px}
+.review-author{font:600 16px/1.5 Arial,sans-serif;color:#456034}
+.bonsai-reviews a{color:#456034;text-underline-offset:3px}
+.review-source-link{font:13px/1.6 Arial,sans-serif}
+.review-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px 0}
+.review-controls button{border:1px solid #ccd9c5;background:#f8faf6;color:#456034;border-radius:30px;min-width:39px;height:39px;cursor:pointer;font:16px Arial,sans-serif;padding:0 12px}
+.review-controls button:hover{background:#e8efe2}
+.review-controls button:focus-visible,.review-all-link:focus-visible{outline:2px solid #456034;outline-offset:3px}
+.review-dots{display:flex;gap:6px;align-items:center}
+.review-dots button{min-width:34px;padding:0;width:34px;height:34px;font-size:13px}
+.review-dots button[aria-current="true"]{background:#567046;color:#fff;border-color:#567046}
+.review-controls .review-pause{font-size:13px}
+.review-all-link{display:inline-block;margin-top:22px;border:1px solid #6E8B5B;border-radius:30px;padding:12px 23px;text-decoration:none;font:15px Arial,sans-serif}
+.review-all-link:hover{background:#e5efdf}
+.review-caption{margin-top:14px}
+@media(max-width:700px){.bonsai-reviews{margin:65px auto;padding:0 20px}.bonsai-reviews h2{font-size:32px}.review-slide blockquote{font-size:17px}.review-slide{padding:25px 20px}}
+@media(prefers-reduced-motion:reduce){.review-track{transition:none}}
+/* Owner review editor */
+.review-editor .review-form{display:grid;gap:10px;font:15px/1.6 Arial,sans-serif;max-width:700px}
+.review-form input:not([type=checkbox]),.review-form textarea,.review-form select{box-sizing:border-box;width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;font:16px Arial,sans-serif;background:#fff}
+.review-form textarea{min-height:110px;resize:vertical}
+.review-form label:not(.check-line){font-weight:600;color:#405435}
+.review-form .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.review-form .actions button{flex:1}
+.review-editor .order-entry blockquote{margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#444}
+.review-editor .review-owner-notice{background:#f8f2e8;border-radius:10px;padding:13px;font:14px/1.6 Arial,sans-serif;color:#6b563b}
+.review-editor .check-line{align-items:flex-start}
+.review-editor .check-line input{margin-top:5px}
