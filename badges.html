@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonsai | Menü-Markierungen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="orders.css?v=1">
+  <link rel="stylesheet" href="notifications.css?v=2">
+  <link rel="stylesheet" href="menu-badges.css?v=1">
+</head>
+<body>
+<header class="order-header">
+  <a href="admin.html" class="back-link">← Administration</a>
+  <h1 class="logo">bonsa<span class="i-wrapper"><span class="flower">🌸</span><span class="letter">i</span></span></h1>
+  <div class="tagline"><span class="line"></span><span class="text">Owner Administration</span><span class="line"></span></div>
+  <p>Unabhängiges Lernprojekt · Testbetrieb</p>
+  <p id="startup-message" role="status">Verbindung wird hergestellt …</p>
+</header>
+<section id="login-section" class="order-card login-area" hidden>
+  <h2>Inhaberzugang</h2>
+  <form id="login-form">
+    <label for="email">E-Mail-Adresse</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Passwort</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="primary" type="submit">Anmelden</button>
+  </form>
+  <p id="login-message" role="status"></p>
+</section>
+<main id="dashboard" class="badge-admin" hidden>
+  <div class="dashboard-title">
+    <div><h2>Menü-Markierungen</h2><p>Gerichte individuell hervorheben.</p></div>
+    <button id="logout" type="button" class="secondary">Abmelden</button>
+  </div>
+  <p class="badge-notice">Wählen Sie je Gericht einen optionalen Rang und beliebig viele der drei weiteren Markierungen. Speichern Sie die Auswahl, um sie in der Speisekarte anzuzeigen. Die Markierungen sind manuell und keine automatisch ermittelten Verkaufsstatistiken.</p>
+  <div class="badge-filter">
+    <label for="badge-search">Gericht suchen</label>
+    <input id="badge-search" type="search" placeholder="Name oder Kategorie">
+    <button id="refresh" class="secondary" type="button">Aktualisieren</button>
+    <a href="menu.html" class="secondary" target="_blank" rel="noopener">Speisekarte ansehen ↗</a>
+  </div>
+  <p id="status-message" role="status" aria-live="polite"></p>
+  <div id="badge-list" class="badge-grid"></div>
+  <p id="badge-empty" class="badge-notice" hidden>Keine passenden Gerichte gefunden.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="daily-view.js?v=1"></script>
+<script src="menu-badges.js?v=1"></script>
+<script src="badges-admin.js?v=1"></script>
+<script src="notifications.js?v=3"></script>
+</body>
+</html>

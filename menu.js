@@ -190,7 +190,12 @@ function renderMenu() {
       } catch {}
     }
     const content=el("div","menu-content");
-    content.append(el("div","menu-category",item.category),el("h3","",item.name),el("p","menu-description",item.description||""),el("div","menu-price",currency.format(Number(item.price))));
+    content.append(el("div","menu-category",item.category));
+    if(window.BonsaiMenuBadges){
+      const badges=window.BonsaiMenuBadges.render(item);
+      if(!badges.hidden)content.append(badges);
+    }
+    content.append(el("h3","",item.name),el("p","menu-description",item.description||""),el("div","menu-price",currency.format(Number(item.price))));
     const details=el("details","menu-allergens");
     details.append(el("summary","","Allergeninformationen"),el("p","",item.allergens?.trim()||"Keine Angaben hinterlegt. Bitte fragen Sie das Personal."));
     content.append(details);

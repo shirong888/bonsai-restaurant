@@ -1,0 +1,27 @@
+/* Shared badge styling for the public menu and the owner editor. */
+.bonsai-menu-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.bonsai-menu-badges[hidden]{display:none!important}
+.bonsai-menu-badge{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;border-radius:20px;padding:5px 10px;white-space:nowrap;font:600 12px/1.3 Arial,Helvetica,sans-serif}
+.bonsai-menu-badge.badge-rank{color:#694910;background:#f8e9ba;border-color:#e8c66c}
+.bonsai-menu-badge.badge-popular{color:#923e30;background:#fbe9e2;border-color:#f0c3b2}
+.bonsai-menu-badge.badge-new{color:#405c36;background:#e6efdf;border-color:#c3d6b7}
+.bonsai-menu-badge.badge-bestseller{color:#735211;background:#fff2d6;border-color:#e6cd91}
+.badge-admin .badge-filter{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0;align-items:center}
+.badge-admin .badge-filter label{font:600 14px Arial,sans-serif;color:#456034}
+.badge-admin .badge-filter input{flex:1;min-width:160px;padding:12px;border:1px solid #d5dfce;border-radius:9px;font:16px Arial,sans-serif}
+.badge-admin .badge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.badge-admin .badge-editor-card{margin:0;padding:20px;min-width:0}
+.badge-editor-card[hidden]{display:none!important}
+.badge-editor-card h3{margin:0 0 4px;overflow-wrap:anywhere}
+.badge-editor-card .badge-item-meta{font:14px/1.5 Arial,sans-serif;color:#666;margin:0 0 12px}
+.badge-editor-card .badge-form{display:grid;gap:12px;margin-top:18px;font:15px/1.4 Arial,sans-serif}
+.badge-form select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #ccd5c4;border-radius:9px;background:#fff;font:15px Arial,sans-serif}
+.badge-form .badge-rank-label{font-weight:600;color:#405435}
+.badge-form .badge-options{display:flex;flex-wrap:wrap;gap:12px}
+.badge-form .badge-checkbox{display:flex;align-items:center;gap:6px;cursor:pointer}
+.badge-form input[type=checkbox]{accent-color:#6e8b5b;width:17px;height:17px}
+.badge-form .badge-actions{display:flex;flex-wrap:wrap;gap:8px}
+.badge-form .badge-actions button{flex:1}
+.badge-form .badge-save-status{margin:0;min-height:1.5em;font:13px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+.badge-admin .badge-notice{font:14px/1.6 Arial,sans-serif;color:#666}
+@media(max-width:720px){.badge-admin .badge-grid{grid-template-columns:1fr}.badge-admin .dashboard-title{flex-wrap:wrap}.badge-editor-card h3{font-size:23px}}
