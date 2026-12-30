@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bonsai | Gutscheine &amp; Rabattcodes</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="orders.css?v=1">
+  <link rel="stylesheet" href="notifications.css?v=2">
+  <link rel="stylesheet" href="discounts.css?v=1">
+</head>
+<body>
+<header class="order-header">
+  <a href="admin.html" class="back-link">← Administration</a>
+  <h1 class="logo">bonsa<span class="i-wrapper"><span class="flower">🌸</span><span class="letter">i</span></span></h1>
+  <div class="tagline"><span class="line"></span><span class="text">Owner Administration</span><span class="line"></span></div>
+  <p>Unabhängiges Lernprojekt · Testbetrieb</p>
+  <p id="startup-message" role="status">Verbindung wird hergestellt …</p>
+</header>
+<section id="login-section" class="order-card login-area" hidden>
+  <h2>Inhaberzugang</h2>
+  <form id="login-form">
+    <label for="email">E-Mail-Adresse</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">Passwort</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="primary" type="submit">Anmelden</button>
+  </form>
+  <p id="login-message" role="status"></p>
+</section>
+<main id="dashboard" class="discount-admin" hidden>
+  <div class="dashboard-title">
+    <div><h2>Gutscheine &amp; Rabattcodes</h2><p>Festbeträge und prozentuale Rabatte verwalten.</p></div>
+    <button id="logout" type="button" class="secondary">Abmelden</button>
+  </div>
+  <p id="status-message" role="status" aria-live="polite"></p>
+  <section class="order-card">
+    <h3 id="discount-form-title">Neuen Code erstellen</h3>
+    <p class="discount-admin-notice">Testbetrieb: Diese Codes sind reine Rabatte, keine gekauften Wertgutscheine. Pro Bestellung ist ein Code möglich. Abgelehnte Bestellungen geben eine eingelöste Nutzung wieder frei.</p>
+    <form id="discount-form" class="discount-form">
+      <label for="admin-discount-code">Code (3–32 Zeichen)</label>
+      <input id="admin-discount-code" maxlength="32" minlength="3" placeholder="z. B. SOMMER20" autocomplete="off" spellcheck="false" required>
+      <button id="generate-code" class="secondary" type="button">Zufälligen Code erzeugen</button>
+      <label for="discount-kind">Rabattart</label>
+      <select id="discount-kind" required>
+        <option value="voucher">Gutschein (fester Eurobetrag)</option>
+        <option value="coupon">Coupon (Prozentrabatt)</option>
+      </select>
+      <label id="value-label" for="discount-value">Rabattbetrag (€)</label>
+      <input id="discount-value" type="number" min="0.01" max="1000" step="0.01" required>
+      <label for="validity">Gültigkeit</label>
+      <select id="validity">
+        <option value="permanent">Dauerhaft gültig</option>
+        <option value="period">Zeitraum festlegen</option>
+      </select>
+      <div id="date-fields" class="date-fields" hidden>
+        <div><label for="starts-on">Gültig ab</label><input id="starts-on" type="date" disabled></div>
+        <div><label for="ends-on">Gültig bis (einschließlich)</label><input id="ends-on" type="date" disabled></div>
+      </div>
+      <label for="max-uses">Maximale Einlösungen (optional)</label>
+      <input id="max-uses" type="number" min="1" max="1000000" step="1" placeholder="Unbegrenzt">
+      <label class="check-line"><input id="discount-enabled" type="checkbox"> Code aktivieren</label>
+      <div class="actions">
+        <button id="save-discount" class="primary" type="submit">Code speichern</button>
+        <button id="reset-discount" class="secondary" type="button">Zurücksetzen</button>
+      </div>
+    </form>
+  </section>
+  <section class="order-card">
+    <div class="section-title"><h3>Gespeicherte Codes</h3><button id="refresh" class="secondary" type="button">Aktualisieren</button></div>
+    <div id="discount-list"></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="daily-view.js?v=1"></script>
+<script src="discounts-admin.js?v=1"></script>
+<script src="notifications.js?v=3"></script>
+</body>
+</html>

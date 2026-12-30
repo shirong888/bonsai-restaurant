@@ -1,0 +1,30 @@
+/* Voucher and coupon controls, scoped to the existing menu and owner dashboard. */
+.bonsai-discount-box{border:1px solid #dfe7d9;border-radius:12px;padding:13px;margin:12px 0;background:#f8faf6;display:grid;gap:8px}
+.bonsai-discount-box h3{margin:0;color:#405435;font:normal 19px Georgia,serif}
+.bonsai-discount-box input{text-transform:uppercase}
+.bonsai-discount-box .discount-actions{display:flex;gap:8px;align-items:center}
+.bonsai-discount-box .discount-actions button{flex:1}
+.discount-secondary{padding:10px 12px;color:#405435;background:#e8efe2;border:1px solid #cbd9c3;border-radius:9px;font:14px Arial,sans-serif;cursor:pointer}
+.discount-secondary:disabled{opacity:.5;cursor:not-allowed}
+.discount-price{display:flex;justify-content:space-between;gap:10px;font:14px/1.5 Arial,sans-serif;padding:4px 0}
+.discount-price.is-applied{color:#456034;font-weight:bold}
+.discount-note{margin:0;font:13px/1.5 Arial,sans-serif;color:#666;overflow-wrap:anywhere}
+.discount-note.success{color:#456034}
+.discount-note.error{color:#a63d3d}
+.discount-price[hidden],.discount-note[hidden],.discount-admin[hidden]{display:none!important}
+.discount-admin .discount-form{display:grid;gap:10px;font:15px/1.65 Arial,sans-serif;max-width:680px}
+.discount-form label:not(.check-line){color:#405435;font-weight:600}
+.discount-form input:not([type=checkbox]),.discount-form select{box-sizing:border-box;width:100%;padding:12px;border:1px solid #ccc;border-radius:9px;font:16px Arial,sans-serif;background:#fff}
+.discount-form .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.discount-form .actions button{flex:1}
+.discount-form .date-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.discount-form .date-fields[hidden]{display:none!important}
+.discount-form .date-fields>div{display:grid;gap:6px;min-width:0}
+.discount-code-label{font:600 19px/1.4 Arial,sans-serif;overflow-wrap:anywhere;color:#405435}
+.discount-admin-notice{background:#f8f2e8;border-radius:10px;padding:13px;font:14px/1.6 Arial,sans-serif;color:#6b563b}
+@media(max-width:600px){.discount-form .date-fields{grid-template-columns:1fr}}
+.discount-admin #discount-list .order-card{border:1px solid #dfe7d9;box-shadow:none;padding:18px;margin:12px 0}
+.discount-admin #discount-list .order-card h4{margin:0 0 8px}
+.discount-admin #discount-list .order-card p{margin:5px 0}
+.discount-admin #discount-list .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.discount-admin .order-card .discount-admin-notice{color:#6b563b}

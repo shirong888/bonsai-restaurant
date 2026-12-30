@@ -7,6 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌸%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="menu.css?v=order1">
+  <link rel="stylesheet" href="discounts.css?v=1">
 </head>
 <body>
 <header class="menu-header">
@@ -25,12 +26,24 @@
     <aside class="cart" id="cart">
       <h2>Ihre Auswahl</h2>
       <div id="cart-items"></div>
+      <div class="discount-price" id="discount-subtotal-row" hidden><span>Zwischensumme</span><span id="discount-subtotal">0,00 €</span></div>
+      <div class="discount-price is-applied" id="discount-price-row" hidden><span>Rabatt</span><span id="discount-amount">0,00 €</span></div>
       <div class="cart-total"><span>Gesamtsumme</span><strong id="cart-total">0,00 €</strong></div>
       <form id="order-form">
         <label for="order-table">Tischnummer</label>
         <input id="order-table" type="number" min="1" max="999" step="1" required placeholder="z. B. 4">
         <label for="order-code">Sechsstelliger Tagescode</label>
         <input id="order-code" type="password" maxlength="6" pattern="[0-9]{6}" inputmode="numeric" autocomplete="off" placeholder="••••••" required>
+        <section class="bonsai-discount-box" aria-label="Gutscheine und Rabattcodes">
+          <h3>Gutschein / Rabattcode</h3>
+          <label for="discount-code">Code eingeben (optional)</label>
+          <input id="discount-code" type="text" maxlength="32" autocomplete="off" placeholder="Ihr Code">
+          <div class="discount-actions">
+            <button type="button" class="discount-secondary" id="apply-discount">Prüfen &amp; anwenden</button>
+            <button type="button" class="discount-secondary" id="remove-discount">Entfernen</button>
+          </div>
+          <p id="discount-message" class="discount-note" role="status">Bitte zuerst Gerichte, Tischnummer und Tagescode eingeben. Nur Testcodes.</p>
+        </section>
         <button id="submit-order" type="submit" class="green-button" disabled>Testbestellung senden</button>
         <p class="cart-note">Das Personal muss jede Testbestellung bestätigen. Keine Onlinezahlung.</p>
         <p id="order-message" role="status" aria-live="polite"></p>
@@ -40,6 +53,6 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
-<script src="menu.js?v=order2"></script>
+<script src="menu.js?v=order3"></script>
 </body>
 </html>

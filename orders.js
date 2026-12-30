@@ -128,7 +128,12 @@ function renderOrders(orders){
     entry.append(el("h4","","#"+o.id+" · Tisch "+o.table_number),el("div","meta",dateFormat.format(new Date(o.created_at))),el("div","summary",labels[o.status]||o.status));
     const list=el("ul");
     for(const item of o.items||[])list.append(el("li","",item.quantity+" × "+item.name+" — "+money.format(Number(item.subtotal))));
-    entry.append(list,el("div","summary","Gesamtsumme: "+money.format(Number(o.total))));
+    entry.append(list);
+    if(Number(o.discount_amount)>0){
+      entry.append(el("div","meta","Zwischensumme: "+money.format(Number(o.subtotal))),
+        el("div","summary","Rabatt ("+o.discount_code+"): −"+money.format(Number(o.discount_amount))));
+    }
+    entry.append(el("div","summary","Gesamtsumme: "+money.format(Number(o.total))));
     const actions=el("div","actions");
     for(const [status,label,cls] of transitions[o.status]||[]){
       const button=el("button",cls,label);button.type="button";button.onclick=()=>action(async()=>{

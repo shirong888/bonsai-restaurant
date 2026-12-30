@@ -7,6 +7,15 @@ const tableInput = document.getElementById("order-table");
 const codeInput = document.getElementById("order-code");
 const orderMessage = document.getElementById("order-message");
 const submitButton = document.getElementById("submit-order");
+const discountInput=document.getElementById("discount-code");
+const applyDiscountButton=document.getElementById("apply-discount");
+const removeDiscountButton=document.getElementById("remove-discount");
+const discountMessage=document.getElementById("discount-message");
+const discountSubtotalRow=document.getElementById("discount-subtotal-row");
+const discountPriceRow=document.getElementById("discount-price-row");
+const discountSubtotal=document.getElementById("discount-subtotal");
+const discountAmount=document.getElementById("discount-amount");
+let discountQuote=null;
 const currency = new Intl.NumberFormat("de-DE", {style:"currency",currency:"EUR"});
 const cart = new Map();
 let menuItems = [], currentCategory = "Alle", busy = false, requestId = null, requestSignature = null;
@@ -27,6 +36,56 @@ function message(text, error=false) {
   orderMessage.textContent = text;
   orderMessage.className = error ? "error-text" : "success-text";
 }
+const cartPayload=()=>[...cart.values()].map(({item,quantity})=>({id:String(item.id),quantity})).sort((a,b)=>a.id.localeCompare(b.id));
+const discountCode=()=>discountInput.value.trim().toUpperCase();
+const quoteSignature=()=>JSON.stringify([Number(tableInput.value),codeInput.value,cartPayload(),discountCode()]);
+function discountNotice(text,kind=""){
+  discountMessage.textContent=text;discountMessage.className="discount-note "+kind;
+}
+function invalidateDiscount(){
+  if(discountQuote||discountCode()){
+    discountQuote=null;
+    discountNotice("Rabattcode bitte erneut prüfen.");
+  }
+}
+function lockOrderFields(locked){
+  for(const field of [tableInput,codeInput,discountInput])field.disabled=locked;
+}
+for(const field of [tableInput,codeInput,discountInput]){
+  field.addEventListener("input",()=>{invalidateDiscount();renderCart();});
+}
+removeDiscountButton.onclick=()=>{
+  if(busy)return;
+  discountInput.value="";discountQuote=null;
+  discountNotice("Bitte zuerst Gerichte, Tischnummer und Tagescode eingeben. Nur Testcodes.");
+  renderCart();
+};
+applyDiscountButton.onclick=async()=>{
+  if(busy)return;
+  if(!cart.size){discountNotice("Bitte zuerst Gerichte auswählen.","error");return;}
+  const promo=discountCode();
+  if(!/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(promo)){discountNotice("Bitte einen gültigen Code eingeben (3–32 Zeichen).","error");return;}
+  if(!orderForm.reportValidity()){discountNotice("Bitte Tischnummer und Tagescode eingeben.","error");return;}
+  discountInput.value=promo;discountQuote=null;
+  const signature=quoteSignature();
+  busy=true;lockOrderFields(true);renderCart();discountNotice("Rabattcode wird geprüft …");
+  try{
+    const {data,error}=await statusTimeout(db.rpc("bonsai_discounted_order",{
+      p_table:Number(tableInput.value),p_code:codeInput.value,p_items:cartPayload(),p_request_id:null,
+      p_discount_code:promo,p_preview:true,p_expected_total:null
+    }),12000);
+    if(error)throw error;
+    if(!data?.ok){discountNotice(data?.message||"Rabattcode konnte nicht angewendet werden.","error");return;}
+    const subtotal=Number(data.subtotal),discount=Number(data.discount_amount),total=Number(data.total);
+    if(![subtotal,discount,total].every(Number.isFinite)||discount<=0||total<0||data.discount_code!==promo)
+      throw new Error("Unbekannte Rabattantwort");
+    discountQuote={signature,subtotal,discount,total,code:promo};
+    const description=data.kind==="coupon"?Number(data.value).toLocaleString("de-DE")+" % Rabatt":"Gutschein "+currency.format(Number(data.value));
+    discountNotice(description+" angewendet. Gültigkeit wird beim Absenden erneut geprüft.","success");
+  }catch(error){discountNotice("Rabattcode konnte nicht geprüft werden. Bitte erneut versuchen.","error");}
+  finally{busy=false;lockOrderFields(false);renderCart();}
+};
+
 // Only random private submission tokens from this browser tab are checked.
 // We do not expose the order list or need to store the daily code.
 const orderReceiptKey="bonsai-order-receipts-v1";
@@ -62,7 +121,7 @@ function renderReceipts(){
 }
 function rememberOrder(data,token){
   const existing=receipts.find(r=>r.token===token);
-  if(!existing)receipts.unshift({token,id:data.order_id,total:Number(data.total),status:"pending"});
+  if(!existing)receipts.unshift({token,id:data.order_id,total:Number(data.total),status:Object.hasOwn(orderLabels,data.status)?data.status:"pending"});
   receipts=receipts.slice(0,10);saveReceipts();renderReceipts();checkOrders();
 }
 async function statusTimeout(promise,ms){
@@ -148,7 +207,7 @@ function changeQuantity(item,delta) {
   const total=[...cart.values()].reduce((s,x)=>s+x.quantity,0);
   if(qty>10 || (delta>0&&total>=40)){message("Maximal 10 pro Gericht und 40 Artikel pro Bestellung.",true);return}
   if(qty<=0)cart.delete(key);else cart.set(key,{item,quantity:qty});
-  message("");renderCart();
+  invalidateDiscount();message("");renderCart();
 }
 function renderCart() {
   cartItems.replaceChildren();
@@ -167,27 +226,49 @@ function renderCart() {
     minus.onclick=()=>changeQuantity(item,-1);plus.onclick=()=>changeQuantity(item,1);
     row.append(name,minus,el("span","",String(quantity)),plus);cartItems.append(row);
   }
-  cartTotal.textContent=currency.format(total);submitButton.disabled=busy||!cart.size;
+  const quoteValid=discountQuote&&discountQuote.signature===quoteSignature();
+  discountSubtotalRow.hidden=!quoteValid;
+  discountPriceRow.hidden=!quoteValid;
+  if(quoteValid){
+    discountSubtotal.textContent=currency.format(discountQuote.subtotal);
+    discountAmount.textContent="−"+currency.format(discountQuote.discount);
+  }
+  cartTotal.textContent=currency.format(quoteValid?discountQuote.total:total);
+  applyDiscountButton.disabled=busy||!cart.size;
+  removeDiscountButton.disabled=busy;
+  submitButton.disabled=busy||!cart.size;
 }
 orderForm.addEventListener("submit",async event=>{
   event.preventDefault();
   if(busy||!cart.size||!orderForm.reportValidity())return;
-  const code=codeInput.value, table=Number(tableInput.value);
-  const items=[...cart.values()].map(({item,quantity})=>({id:String(item.id),quantity})).sort((a,b)=>a.id.localeCompare(b.id));
-  const signature=JSON.stringify([table,items]);
+  const code=codeInput.value,table=Number(tableInput.value),promo=discountCode();
+  if(promo&&(!discountQuote||discountQuote.signature!==quoteSignature())){
+    discountNotice("Bitte zuerst den Rabattcode prüfen und anwenden.","error");return;
+  }
+  const items=cartPayload();
+  const signature=JSON.stringify([table,items,promo]);
   if(signature!==requestSignature||!requestId){requestId=crypto.randomUUID();requestSignature=signature}
-  busy=true;tableInput.disabled=true;codeInput.disabled=true;renderCart();message("Testbestellung wird gesendet…");
+  busy=true;lockOrderFields(true);renderCart();message("Testbestellung wird gesendet…");
   try{
-    const {data,error}=await db.rpc("bonsai_submit_order",{p_table:table,p_code:code,p_items:items,p_request_id:requestId});
+    const {data,error}=await statusTimeout(db.rpc("bonsai_discounted_order",{
+      p_table:table,p_code:code,p_items:items,p_request_id:requestId,
+      p_discount_code:promo||null,p_preview:false,p_expected_total:promo?discountQuote.total:null
+    }),12000);
     if(error)throw error;
-    if(!data?.ok){message(data?.message||"Bestellung nicht möglich.",true);return}
-    const expected=[...cart.values()].reduce((s,x)=>s+Number(x.item.price)*x.quantity,0);
+    if(!data?.ok){
+      message(data?.message||"Bestellung nicht möglich.",true);
+      if(promo){discountQuote=null;discountNotice("Bitte Rabattcode erneut prüfen.","error");}
+      return;
+    }
+    const expected=promo?discountQuote.total:[...cart.values()].reduce((s,x)=>s+Number(x.item.price)*x.quantity,0);
     const changed=Math.round(expected*100)!==Math.round(Number(data.total)*100);
     rememberOrder(data,requestId);
-    cart.clear();requestId=null;requestSignature=null;codeInput.value="";
-    message("Testbestellung #"+data.order_id+" gespeichert. Status siehe unten."+(changed?" Der aktuelle Datenbankpreis wurde verwendet.":""),false);
+    cart.clear();requestId=null;requestSignature=null;codeInput.value="";discountInput.value="";discountQuote=null;
+    discountNotice("Bitte zuerst Gerichte, Tischnummer und Tagescode eingeben. Nur Testcodes.");
+    const savedDiscount=Number(data.discount_amount)>0?" · Rabatt: "+currency.format(Number(data.discount_amount)):"";
+    message("Testbestellung #"+data.order_id+" gespeichert. Gesamt: "+currency.format(Number(data.total))+savedDiscount+". Status siehe unten."+(changed?" Der aktuelle Datenbankpreis wurde verwendet.":""),false);
   }catch(error){
     console.error(error);message("Übertragung nicht bestätigt. Bitte erneut mit unverändertem Warenkorb versuchen.",true);
-  }finally{busy=false;tableInput.disabled=false;codeInput.disabled=false;renderCart()}
+  }finally{busy=false;lockOrderFields(false);renderCart();}
 });
 loadMenu();
