@@ -1,0 +1,75 @@
+/* Sticky homepage navigation — Bonsai cream and sage green. */
+.bonsai-navigation{
+    position:sticky;
+    top:0;
+    z-index:100;
+    width:100%;
+    box-sizing:border-box;
+    background:#f8f6f2;
+    border-bottom:1px solid #e1e5db;
+    box-shadow:0 3px 14px rgba(34,34,34,.06);
+}
+.bonsai-navigation-inner{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(6px,3vw,34px);
+    max-width:1100px;
+    margin:0 auto;
+    padding:10px 15px;
+    overflow-x:auto;
+    scrollbar-width:thin;
+    box-sizing:border-box;
+}
+.bonsai-navigation a{
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:0 13px;
+    border-radius:24px;
+    color:#456034;
+    font:600 15px/1.2 Arial,Helvetica,sans-serif;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:background .2s,color .2s;
+    box-sizing:border-box;
+}
+.bonsai-navigation a:hover{
+    background:#e6ecdf;
+    color:#34482c;
+}
+.bonsai-navigation a.bonsai-nav-reserve{
+    background:#567046;
+    color:#fff;
+}
+.bonsai-navigation a.bonsai-nav-reserve:hover{
+    background:#435a34;
+    color:#fff;
+}
+.bonsai-navigation a:focus-visible{
+    outline:2px solid #456034;
+    outline-offset:3px;
+}
+/* Do not offer a dead link when the optional reviews area is unpublished. */
+body:has(#bonsai-reviews[hidden]) .bonsai-nav-reviews{display:none}
+#reservation,#bonsai-reviews,#location{scroll-margin-top:85px}
+html{scroll-behavior:smooth}
+@media(max-width:600px){
+    .bonsai-navigation-inner{
+        justify-content:flex-start;
+        gap:3px;
+        padding:7px 8px;
+    }
+    .bonsai-navigation a{
+        flex:1 0 auto;
+        padding:0 8px;
+        font-size:clamp(12px,3.2vw,14px);
+    }
+    #reservation,#bonsai-reviews,#location{scroll-margin-top:75px}
+}
+@media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .bonsai-navigation a{transition:none}
+}
