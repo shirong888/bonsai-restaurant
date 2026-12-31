@@ -9,7 +9,7 @@
   let viewRevision=0,refreshAgain=false,lastQueryKey="";
   const reservationView=$("reservation-view");
   function reservationQuery(view,day){
-    let query=db.from("bonsai_reservations").select("id,test_name,reservation_date,reservation_time,guests,status,created_at");
+    let query=db.from("bonsai_reservations").select("id,test_name,reservation_date,reservation_time,guests,status,created_at,test_email_state");
     if(view==="today")query=BonsaiDaily.filterToday(query,day);
     if(view==="upcoming")return query.gte("reservation_date",day.date)
       .in("status",["pending","accepted"]).order("reservation_date").order("reservation_time").limit(100);
@@ -69,6 +69,27 @@
     if(error)throw error;
     if(!data?.ok)throw new Error(data?.message||"Aktion fehlgeschlagen.");
     return data;
+  }
+  async function sendTestEmail(id){
+    if(!owner) return {ok:false,message:"Nicht angemeldet."};
+    try {
+      const reservationId=Number(id);
+      if(!Number.isSafeInteger(reservationId)||reservationId<1)return {ok:false,message:"Ungültige Reservierungsnummer."};
+      let timeout;
+      let result;
+      try{
+        result=await Promise.race([
+          db.functions.invoke("reservation-email",{body:{reservation_id:reservationId}}),
+          new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error("timeout")),30000);})
+        ]);
+      }finally{clearTimeout(timeout);}
+      const {data,error}=result;
+      if(error) return {ok:false,message:"Test-E-Mail-Funktion nicht erreichbar. Bitte Edge Function und Secrets prüfen."};
+      if(!data || typeof data.ok!=="boolean") return {ok:false,message:"Unbekannte Antwort der Test-E-Mail-Funktion."};
+      return {ok:data.ok,message:data.message||"Unbekannter Versandstatus."};
+    } catch {
+      return {ok:false,message:"Test-E-Mail-Versand momentan nicht möglich."};
+    }
   }
   $("login-form").addEventListener("submit",async e=>{
     e.preventDefault();const button=e.currentTarget.querySelector("button");button.disabled=true;
@@ -145,11 +166,28 @@
           const button=el("button",cls,label);button.type="button";button.onclick=()=>{
             action(async current=>{
               await rpc("bonsai_set_reservation_status",{p_id:row.id,p_status:newStatus});
-              if(owner&&current===generation)notify("Testanfrage #"+row.id+" aktualisiert.");
+              if(owner&&current===generation){
+                notify("Testanfrage #"+row.id+" aktualisiert. Test-E-Mail wird versendet …");
+                const result=await sendTestEmail(row.id);
+                if(owner&&current===generation)notify("Testanfrage #"+row.id+" aktualisiert. "+result.message,!result.ok);
+              }
             });
           };actions.append(button);
         }
         entry.append(actions);
+      }
+      if(row.status!=="pending"){
+        const emailLabels={none:"Keine Test-E-Mail vorgemerkt",queued:"Versand ausstehend",sending:"Versand in Arbeit",sent:"Vom Maildienst angenommen",failed:"Versand fehlgeschlagen",expired:"Testversand abgelaufen"};
+        entry.append(el("p","meta","Test-E-Mail: "+(emailLabels[row.test_email_state]||"Unbekannt")));
+        if(["queued","sending","failed"].includes(row.test_email_state)){
+          const retry=el("button","secondary","Test-E-Mail erneut versuchen");
+          retry.type="button";retry.onclick=()=>action(async current=>{
+            notify("Test-E-Mail wird versendet …");
+            const result=await sendTestEmail(row.id);
+            if(owner&&current===generation)notify(result.message,!result.ok);
+          });
+          const actions=el("div","actions");actions.append(retry);entry.append(actions);
+        }
       }
       list.append(entry);
     }
