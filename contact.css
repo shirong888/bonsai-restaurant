@@ -1,0 +1,70 @@
+/* Contact cards — scoped to the Bonsai homepage. */
+.bonsai-contact {
+    scroll-margin-top: 85px;
+}
+.bonsai-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 30px auto 20px;
+}
+.bonsai-contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    box-sizing: border-box;
+    background: #ffffff;
+    padding: 26px 15px;
+    border-radius: 16px;
+    border: 1px solid #e1e6dc;
+    box-shadow: 0 6px 20px rgba(34, 50, 26, .07);
+}
+.bonsai-contact-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: #e9eee4;
+    font: 26px/1 Arial, Helvetica, sans-serif;
+    color: #567046;
+}
+.bonsai-contact-card h3 {
+    margin: 0 0 12px;
+    font: 22px/1.3 Georgia, "Times New Roman", serif;
+    color: #222;
+}
+.bonsai-contact .bonsai-contact-card p {
+    margin: 0;
+    font: 15px/1.6 Arial, Helvetica, sans-serif;
+    overflow-wrap: anywhere;
+}
+.bonsai-contact-card a {
+    color: #456034;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.bonsai-contact-card a:hover {
+    color: #2c4420;
+}
+.bonsai-contact-card a:focus-visible {
+    outline: 2px solid #567046;
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+.bonsai-contact .bonsai-contact-note {
+    margin: 18px auto 0;
+    font: 13px/1.6 Arial, Helvetica, sans-serif;
+    color: #62685d;
+}
+@media (max-width: 700px) {
+    .bonsai-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        max-width: 440px;
+    }
+    .bonsai-contact-card { padding: 22px 18px; }
+    .bonsai-contact { scroll-margin-top: 75px; }
+}
