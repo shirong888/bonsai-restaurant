@@ -93,7 +93,7 @@ document.addEventListener("click", function(event) {
 
     navigationTimer = setTimeout(function() {
         window.location.assign(url.href);
-    }, 700);
+    }, 500);
 
 });
 
