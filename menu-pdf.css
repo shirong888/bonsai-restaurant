@@ -1,0 +1,30 @@
+.bonsai-pdf-actions {
+    margin: 18px auto;
+    text-align: center;
+    max-width: 100%;
+}
+.bonsai-pdf-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    max-width: 100%;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1.5px solid #6e8b5b;
+    border-radius: 12px;
+    color: #456034;
+    padding: 14px 20px;
+    font: 600 15px/1.5 Arial, Helvetica, sans-serif;
+    cursor: pointer;
+}
+.bonsai-pdf-button:hover:not(:disabled) { background: #eaf0e5; }
+.bonsai-pdf-button:focus-visible { outline: 2px solid #456034; outline-offset: 3px; }
+.bonsai-pdf-button:disabled { opacity: .65; cursor: wait; }
+.bonsai-pdf-status {
+    color: #456034;
+    font: 14px/1.5 Arial, Helvetica, sans-serif;
+    margin: 10px 0 0;
+}
+.bonsai-pdf-status:empty { display: none; }
+.bonsai-pdf-status.is-error { color: #a33a32; }

@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="contact.css?v=1">
     <link rel="stylesheet" href="services.css?v=1">
     <link rel="stylesheet" href="impressum.css?v=1">
+    <link rel="stylesheet" href="menu-pdf.css?v=1">
 </head>
 
 <body>
@@ -75,6 +76,13 @@
     <p>Entdecken Sie unsere asiatischen Spezialitäten und unsere vielfältige Auswahl an Sushi und weiteren Gerichten.</p>
 
     <a href="menu.html" class="menu-link">Speisekarte ansehen</a>
+
+    <div class="bonsai-pdf-actions">
+    <button type="button" class="bonsai-pdf-button" data-bonsai-pdf>
+        <span aria-hidden="true">↓</span> Speisekarte als PDF herunterladen
+    </button>
+    <p class="bonsai-pdf-status" data-bonsai-pdf-status role="status" aria-live="polite"></p>
+</div>
 
     <p>Die digitale Speisekarte und Bestellfunktion sind Teil eines unabhängigen Lernprojekts. Keine echten Bestellungen.</p>
 </section>
@@ -261,6 +269,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
+<script src="menu-pdf.js?v=1"></script>
 <script src="home.js?v=1"></script>
 <script src="reservation.js?v=3"></script>
 
