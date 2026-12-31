@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="services.css?v=1">
     <link rel="stylesheet" href="impressum.css?v=1">
     <link rel="stylesheet" href="menu-pdf.css?v=1">
+    <link rel="stylesheet" href="food-gallery.css?v=1">
 </head>
 
 <body>
@@ -28,6 +29,7 @@
     <div class="bonsai-navigation-inner">
         <a href="#reservation" class="bonsai-nav-reserve">Reservieren</a>
         <a href="menu.html">Speisekarte</a>
+        <a href="#food-gallery">Galerie</a>
         <a href="#bonsai-reviews" class="bonsai-nav-reviews">Bewertungen</a>
         <a href="#location">Anfahrt</a>
     </div>
@@ -86,6 +88,40 @@
 
     <p>Die digitale Speisekarte und Bestellfunktion sind Teil eines unabhängigen Lernprojekts. Keine echten Bestellungen.</p>
 </section>
+
+
+<!-- ================= FOOD GALLERY ================= -->
+
+<section class="bonsai-food-gallery" id="food-gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title">Einblicke in unsere Küche</h2>
+
+    <div id="gallery-grid" class="gallery-grid" aria-busy="true"></div>
+    <p id="gallery-status" class="gallery-status" role="status">Die Galerie wird geladen …</p>
+
+    <div class="gallery-actions">
+        <button type="button" class="gallery-more" id="gallery-more" hidden>Weitere Bilder anzeigen</button>
+        <a href="menu.html" class="gallery-menu-link">Zur Speisekarte →</a>
+    </div>
+
+    <noscript><p>Die Galerie benötigt JavaScript.</p></noscript>
+</section>
+
+<dialog id="gallery-dialog" class="gallery-dialog" aria-labelledby="gallery-caption">
+    <div class="gallery-dialog-toolbar">
+        <span id="gallery-position" class="gallery-position" aria-live="polite"></span>
+        <button type="button" class="gallery-close" id="gallery-close" aria-label="Galerie schließen">×</button>
+    </div>
+    <div class="gallery-dialog-image">
+        <button type="button" class="gallery-arrow" id="gallery-previous" aria-label="Vorheriges Bild">‹</button>
+        <img id="gallery-full-image" alt="" referrerpolicy="no-referrer">
+        <p id="gallery-image-error" hidden>Dieses Bild konnte nicht geladen werden.</p>
+        <button type="button" class="gallery-arrow" id="gallery-next" aria-label="Nächstes Bild">›</button>
+    </div>
+    <div class="gallery-dialog-caption">
+        <h3 id="gallery-caption"></h3>
+        <p id="gallery-category"></p>
+    </div>
+</dialog>
 
 
 <!-- ================= LOCATION ================= -->
@@ -270,6 +306,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase.js"></script>
 <script src="menu-pdf.js?v=1"></script>
+<script src="food-gallery.js?v=1"></script>
 <script src="home.js?v=1"></script>
 <script src="reservation.js?v=3"></script>
 
