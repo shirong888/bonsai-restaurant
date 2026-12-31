@@ -1,0 +1,93 @@
+/* A self-contained, responsive map panel matching the Bonsai colour scheme. */
+.bonsai-map {
+    width: 100%;
+    max-width: 900px;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0 auto 45px;
+    border: 1px solid #dfe5d8;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #f0f3eb;
+    box-shadow: 0 8px 24px rgba(34, 50, 26, .08);
+    text-align: center;
+}
+.bonsai-map-controls {
+    padding: 28px 20px;
+}
+.bonsai-map-symbol {
+    display: block;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+.bonsai-map-controls h3 {
+    margin: 0 0 8px;
+    font: 28px Georgia, "Times New Roman", serif;
+    color: #405435;
+}
+.bonsai-map-controls p {
+    margin: 10px 0;
+    font: 15px/1.6 Arial, Helvetica, sans-serif;
+    color: #454d41;
+}
+.bonsai-map .bonsai-map-privacy {
+    font-size: 13px;
+    color: #555f51;
+    margin: 14px auto;
+    max-width: 560px;
+}
+.bonsai-map-button {
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 12px 0 0;
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: #567046;
+    color: #fff;
+    font: 600 15px/1.4 Arial, Helvetica, sans-serif;
+    cursor: pointer;
+}
+.bonsai-map-button:hover {
+    background: #435a34;
+}
+.bonsai-map-button:focus-visible,
+.bonsai-map-links a:focus-visible {
+    outline: 3px solid #567046;
+    outline-offset: 4px;
+}
+.bonsai-map-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 24px;
+    padding-top: 6px;
+}
+.bonsai-map-links a {
+    color: #456034;
+    font: 600 14px/1.5 Arial, Helvetica, sans-serif;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.bonsai-map-frame {
+    width: 100%;
+    height: clamp(300px, 52vw, 460px);
+    border-top: 1px solid #dfe5d8;
+}
+.bonsai-map-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+.bonsai-map-button[hidden],
+.bonsai-map-frame[hidden] {
+    display: none !important;
+}
+@media (max-width: 700px) {
+    .bonsai-map-controls { padding: 24px 14px; }
+    .bonsai-map-controls h3 { font-size: 24px; }
+    .bonsai-map-frame { height: 350px; }
+}

@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="reservation.css?v=1">
     <link rel="stylesheet" href="reviews.css?v=1">
     <link rel="stylesheet" href="navigation.css?v=1">
+    <link rel="stylesheet" href="maps.css?v=1">
 </head>
 
 <body>
@@ -81,8 +82,22 @@
 <section class="location" id="location">
     <h2>Ihr Weg zu uns</h2>
 
-    <div class="location-image">
-        <img src="imagesgoogle-maps-location.jpg" alt="Standort Restaurant Bonsai">
+    <div class="location-image bonsai-map">
+        <div class="bonsai-map-controls">
+            <span class="bonsai-map-symbol" aria-hidden="true">📍</span>
+            <h3>Google Maps</h3>
+            <p>Richard-Strauss-Platz 4–6, 01219 Dresden</p>
+            <button type="button" class="bonsai-map-button" id="bonsai-map-toggle" aria-expanded="false" aria-controls="bonsai-map-frame" hidden>
+                Interaktive Karte anzeigen
+            </button>
+            <p class="bonsai-map-privacy">Beim Laden der Karte werden Daten (z. B. Ihre IP-Adresse) an Google übertragen.</p>
+            <div class="bonsai-map-links">
+                <a href="https://www.google.com/maps/place/Compasia+(Bonsai)+%26+Sushibar+Restaurant/@51.0354643,13.7487747,17z/data=!3m1!4b1!4m6!3m5!1s0x4709c5174ffcad01:0x2a44e48c02935b1b!8m2!3d51.0354643!4d13.7487747!16s%2Fg%2F11wf_7511h" target="_blank" rel="noopener noreferrer">In Google Maps öffnen ↗</a>
+                <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Richard-Strauss-Platz%204-6%2C%2001219%20Dresden" target="_blank" rel="noopener noreferrer">Route planen ↗</a>
+            </div>
+            <noscript><p>Für die eingebettete Karte muss JavaScript aktiviert sein. Sie können Google Maps direkt öffnen.</p></noscript>
+        </div>
+        <div id="bonsai-map-frame" class="bonsai-map-frame" hidden></div>
     </div>
 
     <div class="location-text">
@@ -194,6 +209,7 @@
 <script src="reservation.js?v=3"></script>
 
 <script src="reviews.js?v=1"></script>
+<script src="maps.js?v=1"></script>
 <footer style="text-align:center; padding:30px 20px; border-top:1px solid #ddd; font-family:Arial,sans-serif; font-size:14px; color:#6E8B5B;">
     © Yongchen Huang
 </footer>
